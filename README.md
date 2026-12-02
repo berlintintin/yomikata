@@ -27,7 +27,9 @@ Pick any range of lessons, then choose a mode:
 | **Pronunciations** | A passive, spoken slideshow — each kanji's readings with an example word. |
 | **💥 Kanji Super-Combo! Words** | A passive, spoken slideshow of whole words, one per slide, shuffled from your lessons. Shows the word, waits, says the reading, waits, says the meaning, then an example sentence and why the word uses its kanji: 💡 short (what each kanji means and how they add up) or 📖 long (plus radical clues, related words, stories). Keeps the screen awake while it plays. |
 
-Plus a per-kanji lookup with every reading, every word, and a focused drill.
+Plus a per-kanji lookup with every reading, every word, and a focused drill, and a
+search box above it: type a reading (りょうり or ryouri), an English meaning or kanji
+to find words, with furigana; tap a kanji to open its page.
 
 Progress is stored in the browser (`localStorage`), so it stays on whichever device
 you play on. Audio uses the browser's Japanese voice.

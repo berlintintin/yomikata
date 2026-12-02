@@ -45,6 +45,25 @@ h2{font-size:18px;font-weight:700;margin:0 0 4px}
 /* hub map */
 /* As many kanji cards per row as fit (at least ~110px each). min-width:0 stops a long
    meaning like "drawing; to devise" from forcing every column wider than the page. */
+/* Search above the kanji grid */
+.search{margin:0 0 16px}
+.searchbox{font:inherit;font-size:17px;width:100%;padding:11px 14px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;outline:none}
+.searchbox:focus{border-color:var(--ink)}
+.searchhint{font-size:12.5px;color:var(--muted);margin:6px 2px 0;min-height:0}
+.searchhint:empty{display:none}
+.results{display:grid;gap:8px;margin-top:10px}
+.results:empty{display:none}
+.result{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px 10px}
+.result .rword{font-size:34px;line-height:1.15;display:flex;flex-wrap:wrap;align-items:flex-end}
+.result ruby{ruby-align:center}
+.result ruby rt{visibility:visible;display:ruby-text;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.result .kbtn{font:inherit;font-size:inherit;color:inherit;background:none;border:none;border-bottom:2px solid var(--hi);padding:0 1px;margin:0 1px;cursor:pointer;border-radius:3px;line-height:1.1}
+.result .kbtn:hover,.result .kbtn:focus-visible{background:var(--hi-soft);outline:none}
+.result .kplain{padding:0 1px}
+.result .rinfo{display:flex;flex-direction:column;gap:2px;padding-bottom:4px;min-width:0}
+.result .rmean{font-size:15px;font-weight:600}
+.result .rmeta{font-size:12px;color:var(--muted)}
+.result mark{background:var(--hi-soft);color:inherit;border-radius:3px;padding:0 1px}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 @media (max-width:420px){.map{grid-template-columns:repeat(4,1fr);gap:8px}}
 .node{position:relative;min-width:0;aspect-ratio:1;background:var(--card);border:1.5px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .12s}
@@ -435,6 +454,11 @@ header .right{display:flex;align-items:center;gap:10px}
   <div class="stats" id="stats"></div>
   <h2 style="margin-top:30px">Look up a kanji</h2>
   <p class="lede">Every reading and every word it appears in, plus a focused drill.</p>
+  <div class="search">
+    <input type="search" id="search" class="searchbox" placeholder="🔍 Search: りょうり, cooking, 料理, or ryouri" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search words by reading, meaning or kanji">
+    <div class="searchhint" id="search-hint"></div>
+    <div class="results" id="search-results"></div>
+  </div>
   <div class="map" id="map"></div>
   <div class="foot">Audio uses your device's Japanese voice. <button id="btn-test">Test voice</button> · <button id="btn-reset">Reset progress</button></div>
 </section>
@@ -527,7 +551,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="btn quiet" id="sum-home">Home</button>
   </div>
 </section>
-<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.27b</span></div>
+<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.28a</span></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1111,6 +1135,7 @@ function renderHome(){
     b.onclick = () => openHub(h.ch);
     map.appendChild(b);
   });
+  renderSearch();
   const solidN = UNIQUE_WORDS.filter(solid).length;
   const missed = UNIQUE_WORDS.filter(w => wstat(w).m > wstat(w).c).length;
   $('#stats').innerHTML = `<span><b>${solidN}</b>/${UNIQUE_WORDS.length} words solid</span><span><b>${HUBS.filter(h => hubPct(h) >= 80).length}</b>/${HUBS.length} kanji cleared</span><span><b>${missed}</b> to review</span>`;
@@ -1192,6 +1217,131 @@ function setLessons(list){
 
 /* ================= HUB (lookup + drill) ================= */
 let curHub = null;
+/* ================= SEARCH (above the kanji grid) =================
+   Type a reading (りょうり, リョウリ or ryouri), an English meaning (cooking) or
+   kanji (料理) and get the matching words from the lessons that are switched
+   on. Each word shows furigana over its kanji; tap a kanji that has its own
+   page (underlined) to open it, just like the grid buttons. */
+const SEARCH_LIMIT = 40;
+
+/* Katakana → hiragana, so リョウリ finds りょうり. */
+const toHiragana = text => text.replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+
+/* A small romaji → hiragana converter, for typing without a Japanese keyboard.
+   Longest match first: "kyo" before "ky" before "k". A double consonant
+   (kk, tt, ss…) becomes っ; "n" before a consonant or at the end becomes ん. */
+const ROMAJI = {
+  a:'あ',i:'い',u:'う',e:'え',o:'お',
+  ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ', ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',
+  sa:'さ',shi:'し',si:'し',su:'す',se:'せ',so:'そ', za:'ざ',ji:'じ',zi:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',
+  ta:'た',chi:'ち',ti:'ち',tsu:'つ',tu:'つ',te:'て',to:'と', da:'だ',di:'ぢ',du:'づ',de:'で',do:'ど',
+  na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の', ha:'は',hi:'ひ',fu:'ふ',hu:'ふ',he:'へ',ho:'ほ',
+  ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ', pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',
+  ma:'ま',mi:'み',mu:'む',me:'め',mo:'も', ya:'や',yu:'ゆ',yo:'よ',
+  ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ', wa:'わ',wo:'を',nn:'ん',"n'":'ん',
+  kya:'きゃ',kyu:'きゅ',kyo:'きょ', gya:'ぎゃ',gyu:'ぎゅ',gyo:'ぎょ',
+  sha:'しゃ',shu:'しゅ',sho:'しょ',sya:'しゃ',syu:'しゅ',syo:'しょ', ja:'じゃ',ju:'じゅ',jo:'じょ',jya:'じゃ',jyu:'じゅ',jyo:'じょ',
+  cha:'ちゃ',chu:'ちゅ',cho:'ちょ',tya:'ちゃ',tyu:'ちゅ',tyo:'ちょ', nya:'にゃ',nyu:'にゅ',nyo:'にょ',
+  hya:'ひゃ',hyu:'ひゅ',hyo:'ひょ', bya:'びゃ',byu:'びゅ',byo:'びょ', pya:'ぴゃ',pyu:'ぴゅ',pyo:'ぴょ',
+  mya:'みゃ',myu:'みゅ',myo:'みょ', rya:'りゃ',ryu:'りゅ',ryo:'りょ', '-':'ー'
+};
+function romajiToHiragana(text){
+  let out = '', i = 0;
+  const lower = text.toLowerCase();
+  while (i < lower.length) {
+    const here = lower[i], after = lower[i + 1];
+    // っ: a doubled consonant (not n), e.g. "kk" in "gakkou"
+    if (after === here && /[bcdfghjkmprstwyz]/.test(here)) { out += 'っ'; i++; continue; }
+    // ん: "n" not followed by a vowel or y
+    if (here === 'n' && (!after || !/[aiueoy]/.test(after)) && after !== "'" && after !== 'n') { out += 'ん'; i++; continue; }
+    let matched = false;
+    for (const length of [3, 2, 1]) {
+      const piece = lower.slice(i, i + length);
+      if (ROMAJI[piece]) { out += ROMAJI[piece]; i += length; matched = true; break; }
+    }
+    if (!matched) { out += lower[i]; i++; }
+  }
+  return out;
+}
+
+/* How well a word matches; 0 = no match. Higher scores list first. */
+function scoreWord(w, query){
+  const { kana, english, kanji } = query;
+  let score = 0;
+  if (kanji) {
+    if (w.w === kanji) score = Math.max(score, 100);
+    else if (w.w.startsWith(kanji)) score = Math.max(score, 70);
+    else if (w.w.includes(kanji)) score = Math.max(score, 50);
+  }
+  if (kana) {
+    const reading = w.r;
+    const writtenKana = toHiragana(w.w);   // words written partly in kana, like 雪だるま
+    if (reading === kana) score = Math.max(score, 95);
+    else if (reading.startsWith(kana)) score = Math.max(score, 75 - Math.min(20, reading.length - kana.length));
+    else if (reading.includes(kana) || writtenKana.includes(kana)) score = Math.max(score, 40);
+  }
+  if (english) {
+    const meaning = w.m.toLowerCase();
+    const parts = meaning.split(/[;,]\s*/).map(part => part.replace(/^\(.*?\)\s*|^to\s+|\s*\(.*?\)$/g, '').trim());
+    if (parts.includes(english)) score = Math.max(score, 90);
+    // whole words only, so "eat" doesn't find weather, meat or theater
+    else if (new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(meaning)) score = Math.max(score, 60);
+    // …but let a word still being typed match the start of a word ("cook" → cooking)
+    else if (english.length >= 3 && new RegExp(`\\b${english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(meaning)) score = Math.max(score, 30);
+  }
+  return score + (isHL(w) ? 3 : 0);   // nudge the book's highlighted words up
+}
+
+/* One result: the word with furigana over each kanji. Kanji with their own
+   page are buttons; tapping one opens that kanji, like the grid below. */
+function resultRow(w){
+  const pieces = w.chars.map((ch, i) => {
+    if (!isKanji(ch) && ch !== '々') return `<span class="kplain">${escHtml(ch)}</span>`;
+    const reading = w.seg[i] && w.seg[i] !== ch ? `<rt>${escHtml(w.seg[i])}</rt>` : '<rt></rt>';
+    const face = byChar[ch]
+      ? `<button class="kbtn kj" data-kanji="${escHtml(ch)}" title="Open ${escHtml(ch)} (${escHtml(byChar[ch].mn)})">${escHtml(ch)}</button>`
+      : `<span class="kplain kj">${escHtml(ch)}</span>`;
+    return `<ruby>${face}${reading}</ruby>`;
+  }).join('');
+  return `<div class="result">
+    <div class="rword">${pieces}</div>
+    <div class="rinfo">
+      <span class="rmean">${escHtml(w.m)}</span>
+      <span class="rmeta kj">${escHtml(w.r)} · L${w.lesson}${isHL(w) ? ' · ★' : ''}</span>
+    </div>
+  </div>`;
+}
+
+function renderSearch(){
+  const box = $('#search'), results = $('#search-results'), hint = $('#search-hint');
+  const raw = box.value.trim();
+  if (!raw) { results.innerHTML = ''; hint.textContent = ''; return; }
+  // Work out what kind of search this is. Romaji is tried as both English and
+  // kana ("ryouri" → りょうり), so "cook" and "ryouri" both work.
+  const hasKanji = /[一-鿿々]/.test(raw);
+  const hasKana = /[぀-ヿ]/.test(raw);
+  const isLatin = /^[a-zA-Z' \-.]+$/.test(raw);
+  const query = {
+    kanji: hasKanji ? raw : null,
+    kana: hasKana ? toHiragana(raw).replace(/\s+/g, '') : (isLatin && raw.length >= 2 ? romajiToHiragana(raw.replace(/\s+/g, '')) : null),
+    english: isLatin ? raw.toLowerCase().replace(/^to\s+/, '') : null
+  };
+  if (query.kana && /[a-z]/.test(query.kana)) query.kana = null;   // romaji that didn't turn fully into kana
+  const found = UNIQUE_WORDS
+    .map(w => ({w, score: scoreWord(w, query)}))
+    .filter(entry => entry.score > 3)
+    .sort((a, b) => b.score - a.score || a.w.lesson - b.w.lesson || a.w.w.length - b.w.w.length)
+    .slice(0, SEARCH_LIMIT);
+  results.innerHTML = found.map(entry => resultRow(entry.w)).join('');
+  results.querySelectorAll('[data-kanji]').forEach(button => button.onclick = () => openHub(button.dataset.kanji));
+  const romajiNote = isLatin && query.kana ? ` (also searched as ${query.kana})` : '';
+  hint.textContent = found.length
+    ? `${found.length === SEARCH_LIMIT ? `First ${SEARCH_LIMIT}` : found.length} word${found.length === 1 ? '' : 's'}${romajiNote}. Tap an underlined kanji to open it.`
+    : `No words found in lessons ${lessonLabel().replace('Genki · ', '')}${romajiNote}.`;
+}
+$('#search').addEventListener('input', renderSearch);
+$('#search').addEventListener('keydown', e => { if (e.key === 'Escape') { e.target.value = ''; renderSearch(); } });
+
 function openHub(ch){
   curHub = byChar[ch];
   $('#hub-ch').textContent = ch; $('#hub-mn').textContent = curHub.mn;
