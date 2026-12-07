@@ -296,6 +296,19 @@ header .right{display:flex;align-items:center;gap:10px}
 .wtag .inbook{font-size:13px;color:var(--muted)}
 .wword{font-weight:600;line-height:1.15;white-space:nowrap;margin-top:6px;font-size:min(128px, calc((min(100vw, 640px) - 90px) / var(--len, 2)))}
 .wword.in{animation:kin .5s ease-out}
+/* Think time: a vermilion sun rising over an ink horizon (as in Bunpō Dōjō).
+   It clears the line exactly when the think time ends, then its rays fade in
+   and slowly turn. The box clips the sun at the horizon. */
+.sunbox{position:relative;width:150px;height:80px;margin:16px auto 0;overflow:hidden;border-bottom:2px solid var(--ink);visibility:hidden}
+.sunbox.on{visibility:visible}
+.sunbox .sun{position:absolute;left:50%;bottom:4px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--bad);transform:translateY(115%)}
+.sunbox .rays{position:absolute;left:50%;bottom:-16px;width:92px;height:92px;margin-left:-46px;border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(from 0deg,var(--bad) 0 5deg,transparent 5deg 30deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 32px,#000 33px 44px,transparent 45px);mask:radial-gradient(circle,transparent 0 32px,#000 33px 44px,transparent 45px);
+  transition:opacity .35s ease}
+.sunbox.risen .rays{opacity:.7;animation:sunSpin 14s linear infinite}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sunbox.risen .rays{animation:none}}
 .wreading{margin-top:10px;font-size:clamp(28px,7.5vw,40px);font-weight:700;color:var(--muted);min-height:1.3em;visibility:hidden}
 .wmeaning{margin-top:6px;font-size:clamp(20px,5vw,26px);font-weight:700;min-height:1.4em;visibility:hidden}
 .wreading.show,.wmeaning.show{visibility:visible;animation:kin .4s ease-out}
@@ -361,6 +374,13 @@ header .right{display:flex;align-items:center;gap:10px}
 .ticks{display:flex;justify-content:space-between;padding:0 4px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .ticks span{min-width:1.6em;text-align:center}
 .lp-label{font-size:13px;color:var(--muted);margin-right:2px}
+/* Order switch (Random / Lesson order): under the lesson range, and in both slideshow settings panels */
+.orderrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.orderrow .ordlab{font-size:13px;font-weight:700;margin-right:2px}
+.orderrow .lp{padding:5px 13px;font-size:13.5px}
+.ordnote{font-size:12px;color:var(--muted)}
+.slrow .ordnote{grid-column:2 / -1}
+#sl-count:empty{display:none}
 .lp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;background:var(--card)}
 .lp small{font-size:10.5px;font-weight:500;color:var(--muted)}
 .lp.on{border-color:var(--ink);background:var(--hi-soft)}
@@ -438,6 +458,7 @@ header .right{display:flex;align-items:center;gap:10px}
       <input type="range" id="lessonHigh" min="0" max="0" step="1" value="0" aria-label="Last lesson">
     </div>
     <div class="ticks" id="ticks"></div>
+    <div class="orderrow" id="order-home"></div>
   </div>
   <div class="modes">
     <button class="mode" data-mode="words"><span class="ic">📖</span><span class="d"><b>Read words</b><span>Random words from the lesson, pick the full reading</span></span><em></em></button>
@@ -504,6 +525,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <div class="stage-k kj" id="sl-kanji"></div>
     <div class="stage-m" id="sl-mean"></div>
     <div class="dots" id="sl-dots"></div>
+    <div class="wcount" id="sl-count"></div>
     <div class="card" id="sl-card"></div>
   </div>
   <div class="slidefoot">
@@ -525,6 +547,7 @@ header .right{display:flex;align-items:center;gap:10px}
   <div class="stage wstage">
     <div class="wtag" id="ws-tag"></div>
     <div class="wword kj" id="ws-word"></div>
+    <div class="sunbox" id="thinkSun" aria-hidden="true"><div class="rays"></div><div class="sun"></div></div>
     <div class="wreading kj" id="ws-reading"></div>
     <div class="wmeaning" id="ws-meaning"></div>
     <div class="askwhy" id="ws-askwhy"></div>
@@ -551,7 +574,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="btn quiet" id="sum-home">Home</button>
   </div>
 </section>
-<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.28a</span></div>
+<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.30a</span></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1141,6 +1164,7 @@ function renderHome(){
   $('#stats').innerHTML = `<span><b>${solidN}</b>/${UNIQUE_WORDS.length} words solid</span><span><b>${HUBS.filter(h => hubPct(h) >= 80).length}</b>/${HUBS.length} kanji cleared</span><span><b>${missed}</b> to review</span>`;
   $('#btn-review').disabled = missed === 0;
   renderLessons();
+  renderOrderSwitches();
   const empties = {sentences: !SENT.length, story: !STOR.length};
   document.querySelectorAll('#s-home .mode').forEach(b => {
     const off = !!empties[b.dataset.mode];
@@ -1360,6 +1384,96 @@ function openHub(ch){
 }
 $('#hub-back').onclick = () => { renderHome(); show('s-home'); };
 
+/* ================= ORDER: Random or Lesson order =================
+   ONE shared setting for every mode, switched on the home screen (under the
+   lesson range) or in either slideshow's ⚙ Settings.
+     Random       – exactly how each mode always picked things.
+     Lesson order – straight through the current lesson range in book order:
+                    lowest lesson first, and within a lesson the order the
+                    items appear in yomikata-content.js. After the last item
+                    it loops back to the first.
+   Each mode remembers the last item it showed (by id) in localStorage, under
+   its own key, so leaving and coming back carries on with the next one. If
+   that item isn't in the lesson range any more, it starts again at the lowest
+   lesson. Kept in its own storage key, so "Reset progress" doesn't clear it.
+
+   Mode keys: words, sentences, cloze, build, type, story, fill, sort,
+   words:review (Review misses), slides (Pronunciations), combo (Kanji
+   Super-Combo! Words).   Item ids: a word's spelling, a kanji, a sentence's
+   text, story:<number>. */
+const ORDER_KEY = 'yomikata-order';
+const ORDER = (() => {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(ORDER_KEY) || '{}') || {}; } catch(e) {}
+  return {
+    mode: saved.mode === 'lesson' ? 'lesson' : 'random',
+    last: (saved.last && typeof saved.last === 'object') ? saved.last : {}
+  };
+})();
+const inLessonOrder = () => ORDER.mode === 'lesson';
+function saveOrder(){ try { localStorage.setItem(ORDER_KEY, JSON.stringify(ORDER)); } catch(e) {} }
+
+/* What each mode is showing right now, this visit, in either order. Switching
+   to Lesson order mid-session continues from here instead of restarting. */
+const showingNow = {};
+function noteShown(modeKey, itemId){
+  showingNow[modeKey] = itemId;
+  if (inLessonOrder()) { ORDER.last[modeKey] = itemId; saveOrder(); }
+}
+/* Where lesson order picks up for a mode: the item after the one shown last,
+   or the first item if there's no "last" or it's out of range now. */
+function resumeIndex(modeKey, list, idOf){
+  if (!list.length) return 0;
+  const lastId = modeKey in showingNow ? showingNow[modeKey] : ORDER.last[modeKey];
+  const at = lastId == null ? -1 : list.findIndex(item => idOf(item) === lastId);
+  return at < 0 ? 0 : (at + 1) % list.length;
+}
+/* Take the next item in book order, and remember it. */
+function nextInOrder(modeKey, list, idOf){
+  const index = resumeIndex(modeKey, list, idOf);
+  noteShown(modeKey, idOf(list[index]));
+  return {item: list[index], index, total: list.length};
+}
+const orderProgress = (index, total) => `${index + 1} of ${total} · lesson order`;
+/* Sentences and stories are listed in the file grouped by lesson already, but
+   sort to be sure; the sort keeps the file's order within a lesson. */
+const sentenceLesson = s => s[4] || 14, storyLesson = s => s.lesson || 14;
+const byLesson = (list, lessonOf) => list.slice().sort((a, b) => lessonOf(a) - lessonOf(b));
+const storyId = st => 'story:' + STORIES.indexOf(st);
+
+/* The switch, drawn wherever there's an element with data-order-switch. */
+function orderButtons(){
+  return `<button class="lp${inLessonOrder() ? '' : ' on'}" data-order="random" aria-pressed="${!inLessonOrder()}">🎲 Random</button>
+          <button class="lp${inLessonOrder() ? ' on' : ''}" data-order="lesson" aria-pressed="${inLessonOrder()}">📖 Lesson order</button>`;
+}
+function renderOrderSwitches(){
+  $('#order-home').innerHTML = `<span class="ordlab">Order</span>${orderButtons()}<span class="ordnote">applies to every mode</span>`;
+  document.querySelectorAll('[data-order-switch]').forEach(spot => { spot.innerHTML = orderButtons(); });
+}
+const orderSettingsRow = () => `
+     <div class="slrow">
+       <span class="sllab">Order</span>
+       <div class="slwords" data-order-switch>${orderButtons()}</div>
+       <span class="slhint ordnote">applies to every mode</span>
+     </div>`;
+function setOrder(mode){
+  if (mode !== 'lesson' && mode !== 'random') return;
+  if (mode === ORDER.mode) return;
+  ORDER.mode = mode;
+  // Lesson order carries on from whatever each mode is showing now.
+  if (mode === 'lesson') Object.assign(ORDER.last, showingNow);
+  saveOrder();
+  renderOrderSwitches();
+  // A slideshow that's running keeps its current item and continues from it.
+  if (typeof reorderWordDeck === 'function') reorderWordDeck();
+  if (typeof reorderSlides === 'function') reorderSlides();
+  toast(mode === 'lesson' ? 'Lesson order: book order, then back to the start' : 'Random order');
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-order]');
+  if (button) setOrder(button.dataset.order);
+});
+
 /* ================= ROUND ENGINE ================= */
 let R = null;
 function weightedWord(pool, avoid){
@@ -1371,13 +1485,17 @@ function weightedWord(pool, avoid){
 }
 function startEndless(mode, pool, title){
   R = {mode, endless: true, hub: null, pool: pool || UNIQUE_WORDS, i: 0, correct: 0, streak: 0, lastHr: null, results: [], title: title || null, last: null, hinted: false, sentIdx: shuffle(SENT.map((_, i) => i)), sp: 0, storyIdx: shuffle(STOR.map((_, i) => i)), tp: 0};
+  R.orderKey = title ? `${mode}:review` : mode;   // where this mode's place in lesson order is kept
   $('#progwrap').style.display = 'none'; setScene(true);
   document.querySelector('.app').classList.toggle('wide', mode === 'story');
   $('#s-round').classList.toggle('two-col', mode === 'story');
   show('s-round'); nextQ();
 }
 function startDrill(hub){
-  const list = hub.words.slice().sort((a, b) => (wstat(b).m - wstat(b).c) - (wstat(a).m - wstat(a).c) || Math.random() - .5);
+  // Random: the words you miss most first. Lesson order: the order in the book.
+  const list = inLessonOrder()
+    ? hub.words.slice()
+    : hub.words.slice().sort((a, b) => (wstat(b).m - wstat(b).c) - (wstat(a).m - wstat(a).c) || Math.random() - .5);
   R = {mode: 'drill', endless: false, hub, qs: list, i: 0, correct: 0, streak: 0, lastHr: null, results: [], hinted: false};
   $('#progwrap').style.display = ''; setScene(true);
   document.querySelector('.app').classList.remove('wide'); $('#s-round').classList.remove('two-col');
@@ -1387,17 +1505,44 @@ function nextQ(){
   $('#fb').className = 'fb'; $('#fb').innerHTML = ''; $('#nextrow').style.display = 'none'; $('#hint').innerHTML = ''; R.hinted = false;
   const info = `${R.correct}/${R.results.length}${R.streak > 1 ? ` · <span class="streak">${R.lastHr} ×${R.streak} 🔥</span>` : ''}`;
   if (R.endless) {
-    $('#round-info').innerHTML = R.mode === 'fill' ? `${R.results.length} kanji · ${R.correct} clean` : R.mode === 'sort' ? `${R.results.length} sorted · ${R.correct} clean` : (R.mode === 'story' ? `story ${R.tp + 1} of ${STOR.length}${R.results.length ? ` · ${R.correct}/${R.results.length} blanks` : ''}` : info);
-    if (R.mode === 'sentences') { const s = SENT[R.sentIdx[R.sp % R.sentIdx.length]]; R.sp++; return qSentence(s); }
-    if (R.mode === 'story') { const st = STOR[R.storyIdx[R.tp % R.storyIdx.length]]; R.tp++; return qStory(st); }
-    if (R.mode === 'fill') { const cand = HUBS.filter(h => h !== R.last); const h = cand[Math.floor(Math.random() * cand.length)]; R.last = h; return qFill(h); }
-    if (R.mode === 'sort') { const cand = HUBS.filter(h => h !== R.last); const h = cand[Math.floor(Math.random() * cand.length)]; R.last = h; return qSort(h); }
-    const w = weightedWord(R.pool, R.last); R.last = w;
-    ({words: qWord, cloze: qCloze, build: qBuild, type: qType})[R.mode](w);
+    /* Pick the next item. Lesson order walks the list in book order; Random
+       uses exactly the picking each mode always had. Either way the item is
+       noted, so switching order later continues from it. */
+    let progress = '';
+    const choose = (list, idOf, pickRandomly) => {
+      if (inLessonOrder() && list.length) {
+        const next = nextInOrder(R.orderKey, list, idOf);
+        progress = orderProgress(next.index, next.total);
+        return next.item;
+      }
+      const item = pickRandomly();
+      noteShown(R.orderKey, idOf(item));
+      return item;
+    };
+    const randomKanji = () => { const cand = HUBS.filter(h => h !== R.last); return cand.length ? cand[Math.floor(Math.random() * cand.length)] : HUBS[0]; };
+    let item;
+    if (R.mode === 'sentences') item = choose(byLesson(SENT, sentenceLesson), s => s[0], () => { const s = SENT[R.sentIdx[R.sp % R.sentIdx.length]]; R.sp++; return s; });
+    else if (R.mode === 'story') item = choose(byLesson(STOR, storyLesson), storyId, () => { const st = STOR[R.storyIdx[R.tp % R.storyIdx.length]]; R.tp++; return st; });
+    else if (R.mode === 'fill' || R.mode === 'sort') { item = choose(HUBS, h => h.ch, randomKanji); R.last = item; }
+    else { item = choose(R.pool, w => w.w, () => weightedWord(R.pool, R.last)); R.last = item; }
+
+    const blanks = R.results.length ? `${R.correct}/${R.results.length} blanks` : '';
+    const usual = R.mode === 'fill' ? `${R.results.length} kanji · ${R.correct} clean`
+      : R.mode === 'sort' ? `${R.results.length} sorted · ${R.correct} clean`
+      : R.mode === 'story' ? (progress ? blanks : `story ${R.tp} of ${STOR.length}${blanks ? ` · ${blanks}` : ''}`)
+      : info;
+    $('#round-info').innerHTML = progress ? `${progress}${usual ? ` · ${usual}` : ''}` : usual;
+
+    if (R.mode === 'sentences') return qSentence(item);
+    if (R.mode === 'story') return qStory(item);
+    if (R.mode === 'fill') return qFill(item);
+    if (R.mode === 'sort') return qSort(item);
+    ({words: qWord, cloze: qCloze, build: qBuild, type: qType})[R.mode](item);
   } else {
     if (R.i >= R.qs.length) return finishRound();
     $('#prog').style.width = `${(R.i / R.qs.length) * 100}%`;
-    $('#round-info').innerHTML = `${R.i + 1}/${R.qs.length}${R.streak > 1 ? ` · <span class="streak">${R.lastHr} ×${R.streak} 🔥</span>` : ''}`;
+    const count = inLessonOrder() ? orderProgress(R.i, R.qs.length) : `${R.i + 1}/${R.qs.length}`;
+    $('#round-info').innerHTML = `${count}${R.streak > 1 ? ` · <span class="streak">${R.lastHr} ×${R.streak} 🔥</span>` : ''}`;
     qPicker(R.qs[R.i]);
   }
 }
@@ -2399,6 +2544,7 @@ function renderSlideOpts(){
        <span class="slend">🐇</span>
        <span class="pacenum" id="slvoicenum">${voiceSpeed().toFixed(2)}× <i>${voiceLabel()}</i></span>
      </div>
+     ${orderSettingsRow()}
      <div class="slrow">
        <span class="sllab">Slides</span>
        <span class="slend slsec">0s</span>
@@ -2447,12 +2593,24 @@ $('#sl-settings').onclick = () => showSlideSettings($('#slopts').hidden);
 function startSlides(){
   unlockSpeechFromTap(true);   // first, inside the tap: says はじめます, which unlocks the voice on iPhone
   hideSoundNag();
-  SLIDE = {order: shuffle(HUBS.map((_, i) => i)), hi: 0, ei: -1, timers: [], paused: false};
+  // Lesson order: the kanji in book order, starting after the one shown last.
+  SLIDE = inLessonOrder()
+    ? {order: HUBS.map((_, i) => i), hi: resumeIndex('slides', HUBS, h => h.ch), ei: -1, timers: [], paused: false}
+    : {order: shuffle(HUBS.map((_, i) => i)), hi: 0, ei: -1, timers: [], paused: false};
   SLIDE.keepQueueOnce = true;   // the first card must not clear the queue (see unlockSpeechFromTap)
   renderSlideOpts(); showSlideSettings(!!P.slideOptsOpen); show('s-slide'); step(true);
   updateWakeLock();
 }
 function restartHub(){ if (!SLIDE) return; clearSlideTimers(); SLIDE.ei = -1; step(true); }
+/* Order switched while the slideshow runs: keep the current kanji and carry on
+   from it in the new order (book order, or a fresh shuffle of the rest). */
+function reorderSlides(){
+  if (!SLIDE || !SLIDE.order.length) return;
+  const current = SLIDE.order[SLIDE.hi % SLIDE.order.length];
+  if (inLessonOrder()) { SLIDE.order = HUBS.map((_, i) => i); SLIDE.hi = current; }
+  else { SLIDE.order = [current, ...shuffle(HUBS.map((_, i) => i).filter(i => i !== current))]; SLIDE.hi = 0; }
+  $('#sl-count').textContent = inLessonOrder() ? orderProgress(SLIDE.hi, SLIDE.order.length) : '';
+}
 function curHubOf(){ return HUBS[SLIDE.order[SLIDE.hi % SLIDE.order.length]]; }
 function step(intro){
   if (!SLIDE) return;
@@ -2466,6 +2624,8 @@ function step(intro){
     $('#sl-kanji').textContent = h.ch;
     $('#sl-kanji').classList.remove('in'); void $('#sl-kanji').offsetWidth; $('#sl-kanji').classList.add('in');
     $('#sl-mean').innerHTML = `${h.mn} <span class="lestag">L${h.lesson}</span>`;
+    noteShown('slides', h.ch);
+    $('#sl-count').textContent = inLessonOrder() ? orderProgress(SLIDE.hi % SLIDE.order.length, SLIDE.order.length) : '';
     $('#sl-card').classList.remove('in'); $('#sl-card').innerHTML = '';
     $('#sl-dots').innerHTML = es.map(() => '<i></i>').join('');
     SLIDE.ei = 0;
@@ -2547,7 +2707,27 @@ const spokenMeaning = meaning => meaning.replace(/\(([^)]*)\)/g, '$1').replace(/
 
 function wordDeck(){
   const pool = P.wordScope === 'all' ? UNIQUE_WORDS : UNIQUE_WORDS.filter(isHL);
-  return shuffle(pool.length ? pool : UNIQUE_WORDS);
+  const deck = pool.length ? pool : UNIQUE_WORDS;
+  return inLessonOrder() ? deck.slice() : shuffle(deck);   // UNIQUE_WORDS is already in book order
+}
+/* ---- The think-time sunrise ---- */
+/* Start the sun rising over `thinkMs` milliseconds. Its rays come out once it's
+   fully up; that timer joins the slide's other timers, so Next/Back/Pause
+   cancel it. */
+function startSunrise(thinkMs){
+  const sunBox = $('#thinkSun'), sun = sunBox.querySelector('.sun');
+  sunBox.classList.remove('risen'); sunBox.classList.add('on');
+  sun.style.transition = 'none'; sun.style.transform = 'translateY(115%)';
+  void sun.offsetWidth;   // start again from below the line
+  sun.style.transition = `transform ${thinkMs}ms cubic-bezier(.3,.1,.4,1)`;
+  sun.style.transform = 'translateY(0)';
+  WORDS.timers.push(setTimeout(() => sunBox.classList.add('risen'), thinkMs));
+}
+/* New card (or paused before it rose): back below the line, hidden. */
+function resetSunrise(){
+  const sunBox = $('#thinkSun'), sun = sunBox.querySelector('.sun');
+  sunBox.classList.remove('on', 'risen');
+  sun.style.transition = 'none'; sun.style.transform = 'translateY(115%)';
 }
 function clearWordTimers(){ if (WORDS) { WORDS.timers.forEach(clearTimeout); WORDS.timers = []; } }
 function wordWait(ms){ return new Promise(resolve => { if (WORDS) WORDS.timers.push(setTimeout(resolve, ms)); }); }
@@ -2757,6 +2937,12 @@ async function runWordSlide(options = {}){
   const wantExample = !!(note && note.ja && P.wordExample !== false);
   const hasWhy = !!(note && note.why);
 
+  // The sun: reset for every new card. Pausing redraws this same card, so a sun
+  // that has already risen stays up; one still rising is hidden.
+  const sunAlreadyUp = WORDS.paused && WORDS.sunFor === word.w && $('#thinkSun').classList.contains('risen');
+  if (!sunAlreadyUp) resetSunrise();
+  WORDS.sunFor = null;
+
   // Draw the word alone; the reading and meaning hold their space but stay hidden.
   const wordEl = $('#ws-word');
   wordEl.style.setProperty('--len', Math.max([...word.w].length, 2));
@@ -2769,7 +2955,8 @@ async function runWordSlide(options = {}){
   $('#ws-extra').innerHTML = '';
   $('#ws-tag').innerHTML = `<span class="lessonstamp"><span class="kj">第${word.lesson}課</span> · Lesson ${word.lesson}</span>`
     + (isHL(word) ? '<span class="inbook">★ highlighted in your book</span>' : '');
-  $('#ws-count').textContent = `${WORDS.index + 1} / ${WORDS.deck.length}`;
+  $('#ws-count').textContent = inLessonOrder() ? orderProgress(WORDS.index, WORDS.deck.length) : `${WORDS.index + 1} / ${WORDS.deck.length}`;
+  noteShown('combo', word.w);
   if (!options.keepScroll) scrollToWordTop();
   renderAskWhy(note);
 
@@ -2781,6 +2968,7 @@ async function runWordSlide(options = {}){
     return;
   }
 
+  startSunrise(thinkSeconds() * 1000); WORDS.sunFor = word.w;
   await wordWait(thinkSeconds() * 1000);              if (stale()) return;
   $('#ws-reading').classList.add('show');
   keepOnScreen($('#ws-reading'));
@@ -2861,6 +3049,7 @@ function renderWordOpts(){
        <span class="slend">🐇</span>
        <span class="pacenum" id="wsvoice-num">${voiceSpeed().toFixed(2)}× <i>${voiceLabel()}</i></span>
      </div>
+     ${orderSettingsRow()}
      ${secondsRow('wsthink', 'Think', thinkSeconds(), 'before the reading')}
      ${secondsRow('wsgap', 'Meaning', meaningGapSeconds(), 'before the meaning')}
      ${secondsRow('wswait', 'Next', nextWaitSeconds(), 'before the next word')}
@@ -2868,7 +3057,8 @@ function renderWordOpts(){
      ${soundSettingsRows()}`;
   $('#ws-opts').querySelectorAll('[data-wscope]').forEach(button => button.onclick = () => {
     P.wordScope = button.dataset.wscope; save();
-    WORDS.deck = wordDeck(); WORDS.index = 0;
+    WORDS.deck = wordDeck();
+    WORDS.index = inLessonOrder() ? resumeIndex('combo', WORDS.deck, w => w.w) : 0;
     renderWordOpts(); runWordSlide(); unlockSpeechFromTap();
   });
   const voice = $('#wsvoice');
@@ -2919,9 +3109,23 @@ function pauseWordShow(paused){
   runWordSlide();   // paused: shows everything for this word; playing: starts the word over
   updateWakeLock();
 }
+/* Order switched while the slideshow runs: keep the current word on screen and
+   carry on from it in the new order (book order, or a fresh shuffle of the rest). */
+function reorderWordDeck(){
+  if (!WORDS || !WORDS.deck.length) return;
+  const oldIndex = WORDS.index;
+  const current = WORDS.deck[Math.min(Math.max(oldIndex, 0), WORDS.deck.length - 1)];
+  const fresh = wordDeck();
+  if (inLessonOrder()) { WORDS.deck = fresh; WORDS.index = Math.max(0, fresh.indexOf(current)); }
+  else { WORDS.deck = [current, ...fresh.filter(w => w !== current)]; WORDS.index = 0; }
+  // an explanation already asked for on this word stays asked for
+  if (WORDS.askedWhy && WORDS.askedWhy.index === oldIndex) WORDS.askedWhy.index = WORDS.index;
+  $('#ws-count').textContent = inLessonOrder() ? orderProgress(WORDS.index, WORDS.deck.length) : `${WORDS.index + 1} / ${WORDS.deck.length}`;
+}
 function startWordShow(){
   unlockSpeechFromTap(true);   // first, inside the tap: says はじめます, which unlocks the voice on iPhone
   WORDS = {deck: wordDeck(), index: 0, token: 0, timers: [], paused: false};
+  if (inLessonOrder()) WORDS.index = resumeIndex('combo', WORDS.deck, w => w.w);   // carry on after the last word
   $('#ws-play').textContent = '⏸ Pause';
   $('#ws-sound').style.display = 'none';
   renderWordOpts(); renderWordExtras(); showWordSettings(!!P.wordOptsOpen);
