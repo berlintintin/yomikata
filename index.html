@@ -252,39 +252,32 @@ header .right{display:flex;align-items:center;gap:10px}
 .storyhead span{color:var(--muted);font-size:14px}
 .storyhead .listen{margin:0;padding:8px 14px;font-size:14px;flex:none}
 .story{font-size:25px;line-height:2.05;text-align:left;padding:4px 2px}
-.story ruby.stg{background:linear-gradient(transparent 52%,var(--hi-soft) 52%);border-radius:3px;cursor:pointer}
-.story ruby.s{border-bottom:1.5px dotted var(--line);cursor:pointer}
 .story rt{font-size:.36em}
-.story .num{font-size:14px;font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);vertical-align:.55em;margin:0 1px 0 3px;cursor:pointer;font-weight:700;opacity:.85}
-.trans{display:none;margin-top:12px;padding:10px 12px;border-left:3px solid var(--line);color:var(--muted);font-size:15px;text-align:left}
-.trans.show{display:block}
-.blanks{display:grid;gap:8px;margin-top:18px}
-.blank-row{display:grid;grid-template-columns:auto 170px 1fr;align-items:center;gap:10px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
-@media (max-width:460px){.blank-row{grid-template-columns:auto 1fr;grid-template-areas:"n i" "r r"}.blank-row .bres{grid-area:r}}
-.blank-row .bn{font-size:20px;font-weight:700}
-.bin{font:inherit;font-size:21px;font-weight:700;padding:7px 10px;width:100%;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--line)}
-.bin:focus{outline:none;border-bottom-color:var(--hi);background:var(--hi-soft)}
-.bin:disabled{border-bottom-style:solid}
-.blank-row .bres{font-size:15px;color:var(--muted)}
-.blank-row .bres .kj{font-size:20px;margin-right:4px}
-.blank-row .bres s{color:var(--bad)}
-.blank-row.right{border-color:var(--ok);background:var(--ok-soft)}
-.fb .formnote{margin-top:10px;font-size:15px;font-weight:700}
-.fb .formnote .kj{font-size:20px}
-.blank-row.wrong{border-color:var(--bad);background:var(--bad-soft)}
-@media (min-width:900px){
-  .app.wide #s-round.two-col{display:grid;grid-template-columns:1.1fr .9fr;column-gap:30px;align-items:start;
-    grid-template-areas:"top top" "q ans" "hint ans" "fb ans" "next next"}
-  .app.wide #s-round.two-col .topbar{grid-area:top}
-  .app.wide #s-round.two-col #q{grid-area:q;margin-top:20px}
-  .app.wide #s-round.two-col #hint{grid-area:hint}
-  .app.wide #s-round.two-col #answers{grid-area:ans;position:sticky;top:16px;margin-top:20px}
-  .app.wide #s-round.two-col #fb{grid-area:fb;align-self:start}
-  .app.wide #s-round.two-col #nextrow{grid-area:next}
-  .app.wide #s-round.two-col .blanks{margin-top:0}
-  .app.wide #s-round.two-col .storyhead{text-align:left}
-  .app.wide #s-round.two-col .q .instr{text-align:left}
-}
+/* Story time reader */
+.story ruby.hlw{background:linear-gradient(transparent 52%,var(--hi-soft) 52%);border-radius:3px;cursor:pointer}
+.story.allfuri rt{visibility:visible}
+.storybar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1.5px solid var(--line);margin-bottom:14px}
+.storybar .st-note{color:var(--muted);font-size:14px}
+.storylessons{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 0 18px}
+.storylessons[hidden]{display:none}
+.storylessons .stl-label{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+.storylessons .lp{min-width:42px;padding:5px 10px;font-size:15px}
+#s-story .storyhead{flex-wrap:wrap}
+#s-story .st-tools{display:flex;gap:6px;flex-wrap:wrap}
+#s-story .st-tools .lp{padding:5px 12px;font-size:14px}
+#st-body{position:relative}
+/* The meaning bubble: appears over a word on its second tap, fades on its own */
+.storytip{position:absolute;z-index:5;width:max-content;max-width:min(330px,92%);padding:8px 13px;border-radius:11px;
+  background:var(--ink);color:var(--paper);font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;line-height:1.45;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;transition:opacity .3s;pointer-events:none}
+.storytip.show{opacity:1}
+.storytip .kj{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+.storytip .tip-word{font-size:19px;font-weight:700}
+.storytip .tip-r{font-size:15px;font-weight:500;opacity:.8;margin-left:4px}
+.storytip .tip-star{font-size:12px;font-weight:700;margin-left:6px;opacity:.75}
+.storytip .tip-form{font-size:12.5px;opacity:.75;margin-top:2px}
+.storytr{margin-top:18px;padding:12px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--muted);font-size:15.5px;line-height:1.65}
+.storytr[hidden]{display:none}
 .slidebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
 .slidebar .slopts{flex-basis:100%}
 .slopts[hidden]{display:none}
@@ -487,7 +480,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="mode" data-mode="cloze"><span class="ic">👂</span><span class="d"><b>Sound cloze</b><span>Hear a random word, find the missing kanji</span></span><em></em></button>
     <button class="mode" data-mode="build"><span class="ic">🧩</span><span class="d"><b>Build a word</b><span>Hear a random word, pick the piece that completes it</span></span><em></em></button>
     <button class="mode" data-mode="type"><span class="ic">⌨️</span><span class="d"><b>Type the reading</b><span>See the word in kanji, type it in hiragana; tap a kanji if you're stuck</span></span><em></em></button>
-    <button class="mode" data-mode="story"><span class="ic">📜</span><span class="d"><b>Story time</b><span>A short story with numbered kanji; fill in every reading, then check</span></span><em></em></button>
+    <button class="mode" data-mode="story"><span class="ic">📜</span><span class="d"><b>Story time</b><span>A story for each lesson with all its highlighted words; tap a word for its reading, again for its meaning</span></span><em></em></button>
     <button class="mode" data-mode="fill"><span class="ic">✍️</span><span class="d"><b>Write the readings</b><span>See a kanji, type its on'yomi and kun'yomi from memory</span></span><em></em></button>
     <button class="mode" data-mode="sort"><span class="ic">🗂</span><span class="d"><b>On or kun?</b><span>Drag a kanji's real readings into the right box; leave the impostors</span></span><em></em></button>
   </div>
@@ -530,6 +523,18 @@ header .right{display:flex;align-items:center;gap:10px}
   <div id="answers"></div>
   <div class="fb" id="fb"></div>
   <div class="next" id="nextrow" style="display:none"><button class="btn primary" id="btn-next">Next</button></div>
+</section>
+
+<!-- STORY TIME: one story per lesson; pick the lesson from the row of buttons -->
+<section class="screen" id="s-story">
+  <div class="storybar">
+    <button class="btn quiet" id="st-close" style="padding:6px 12px">✕ Close</button>
+    <span class="st-note">Tap a word for its reading · tap again for its meaning</span>
+  </div>
+  <div class="storylessons" id="st-lessons" role="radiogroup" aria-label="Which lesson's story"></div>
+  <div class="storyhead" id="st-head"></div>
+  <div class="story kj" id="st-body"></div>
+  <div class="storytr" id="st-tr" hidden></div>
 </section>
 
 <!-- SLIDESHOW -->
@@ -596,7 +601,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="btn quiet" id="sum-home">Home</button>
   </div>
 </section>
-<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.33a</span></div>
+<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.34a</span></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -943,7 +948,6 @@ setScene(false);
    Segmented readings are what make hints and decoys possible: 音楽 → おん.がく */
 
 
-const CIRC = '⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
 
 function isHL(w){ return (P.hl && Object.prototype.hasOwnProperty.call(P.hl, w.w)) ? !!P.hl[w.w] : HL.has(w.w); }
 function toggleHL(w){ P.hl = P.hl || {}; P.hl[w.w] = !isHL(w); save(); }
@@ -959,7 +963,7 @@ if (!C) {
 }
 window.KANJI_LESSONS = C.lessons;
 const OTHER = C.other, OTHER_KUN = new Set(C.otherKun), WHY = C.why, HL = new Set(C.highlighted);
-const SENTENCES = C.sentences, STORIES = C.stories, STORY_BASE = C.storyBase;
+const SENTENCES = C.sentences, STORIES = C.stories;
 
 /* Console helper: yomikataCheck() validates everything in the content file. */
 function yomikataCheck(){
@@ -1008,7 +1012,16 @@ function yomikataCheck(){
     });
     (C.highlighted || []).forEach(word => { if (allWords.has(word) && !wordNotes[word]) problems.push(`words: no explanation for ${word} yet`); });
   }
-  (C.stories || []).forEach(s => { if (!/\|\*\]/.test(s.s)) problems.push(`story "${s.t}" has no blanks`); });
+  // Stories: each should use every highlighted word of its lesson, marked [word|reading|*]
+  // (or [form|reading|*word] for another form of it)
+  (C.stories || []).forEach(story => {
+    const marked = parseSentence(story.s).filter(t => t.target).map(t => t.base);
+    const lessonWords = new Set((C.lessons[story.lesson] || []).flatMap(h => h.words.map(w => w[0])));
+    marked.forEach(word => { if (!lessonWords.has(word)) problems.push(`story L${story.lesson}: ${word} isn't a word in lesson ${story.lesson}`); });
+    const earlier = new Set(Object.keys(C.lessons).filter(n => +n < story.lesson).flatMap(n => C.lessons[n].flatMap(h => h.words.map(w => w[0]))));
+    [...lessonWords].filter(w => HL.has(w) && !earlier.has(w) && !marked.includes(w))
+      .forEach(word => problems.push(`story L${story.lesson}: highlighted word ${word} isn't in the story`));
+  });
   const kanji = Object.values(C.lessons).flat().length;
   const words = Object.values(C.lessons).flat().reduce((a, h) => a + h.words.length, 0);
   if (problems.length) { console.warn(`yomikataCheck: ${problems.length} problem(s)`); problems.forEach(x => console.warn('  ' + x)); }
@@ -1036,7 +1049,7 @@ function buildModel(){
   HUB_WORDS.forEach(w => w.chars.forEach((c, i) => { if (isKanji(c)) (READING_OF[c] = READING_OF[c] || new Set()).add(w.seg[i]); }));
   ALL_KANJI = Object.keys(READING_OF);
   SENT = SENTENCES.filter(x => LESSONS_ON.includes(x[4] || 14));
-  STOR = STORIES.filter(x => LESSONS_ON.includes(x.lesson || 14));
+  STOR = STORIES.filter(x => LESSONS_ON.includes(x.lesson)).sort((a, b) => a.lesson - b.lesson);
 }
 function lessonLabel(){
   if (LESSONS_ON.length === 1) return `Genki · L${LESSONS_ON[0]}`;
@@ -1132,7 +1145,7 @@ const pick = (a, n) => shuffle(a).slice(0, n);
 function show(id){ if (id !== 's-hub' && hubSpeaking) stopHubSpeech();
   if (id !== 's-words' && WORDS) stopWordShow();
   if (id !== 's-slide' && SLIDE) { clearSlideTimers(); try { speechSynthesis.cancel(); } catch(e) {} SLIDE = null; updateWakeLock(); }
-  if (id !== 's-round') { document.querySelector('.app').classList.remove('wide'); $('#s-round').classList.remove('two-col'); }
+  if (id !== 's-story' && STORY_OPEN) leaveStoryTime();
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $('#'+id).classList.add('active'); window.scrollTo(0,0); }
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1600); }
 const PRAISE = ['正解！','よくできました','いいね！','その調子！','ばっちり！'];
@@ -1194,7 +1207,7 @@ function renderHome(){
     b.querySelector('em').textContent = off ? 'none for these lessons yet' : '';
   });
 }
-document.querySelectorAll('#s-home .mode[data-mode]').forEach(b => b.onclick = () => { if (!b.disabled) startEndless(b.dataset.mode); });
+document.querySelectorAll('#s-home .mode[data-mode]').forEach(b => b.onclick = () => { if (b.disabled) return; if (b.dataset.mode === 'story') openStoryTime(); else startEndless(b.dataset.mode); });
 
 /* ================= LESSON RANGE =================
    A two-thumb slider. The thumbs move over positions in ALL_LESSONS (0, 1, 2 …),
@@ -1457,11 +1470,10 @@ function nextInOrder(modeKey, list, idOf){
   return {item: list[index], index, total: list.length};
 }
 const orderProgress = (index, total) => `${index + 1} of ${total} · lesson order`;
-/* Sentences and stories are listed in the file grouped by lesson already, but
-   sort to be sure; the sort keeps the file's order within a lesson. */
-const sentenceLesson = s => s[4] || 14, storyLesson = s => s.lesson || 14;
+/* Sentences are listed in the file grouped by lesson already, but sort to be
+   sure; the sort keeps the file's order within a lesson. */
+const sentenceLesson = s => s[4] || 14;
 const byLesson = (list, lessonOf) => list.slice().sort((a, b) => lessonOf(a) - lessonOf(b));
-const storyId = st => 'story:' + STORIES.indexOf(st);
 
 /* The switch, drawn wherever there's an element with data-order-switch. */
 function orderButtons(){
@@ -1506,11 +1518,9 @@ function weightedWord(pool, avoid){
   return items[items.length - 1].w;
 }
 function startEndless(mode, pool, title){
-  R = {mode, endless: true, hub: null, pool: pool || UNIQUE_WORDS, i: 0, correct: 0, streak: 0, lastHr: null, results: [], title: title || null, last: null, hinted: false, sentIdx: shuffle(SENT.map((_, i) => i)), sp: 0, storyIdx: shuffle(STOR.map((_, i) => i)), tp: 0};
+  R = {mode, endless: true, hub: null, pool: pool || UNIQUE_WORDS, i: 0, correct: 0, streak: 0, lastHr: null, results: [], title: title || null, last: null, hinted: false, sentIdx: shuffle(SENT.map((_, i) => i)), sp: 0};
   R.orderKey = title ? `${mode}:review` : mode;   // where this mode's place in lesson order is kept
   $('#progwrap').style.display = 'none'; setScene(true);
-  document.querySelector('.app').classList.toggle('wide', mode === 'story');
-  $('#s-round').classList.toggle('two-col', mode === 'story');
   show('s-round'); nextQ();
 }
 function startDrill(hub){
@@ -1520,7 +1530,6 @@ function startDrill(hub){
     : hub.words.slice().sort((a, b) => (wstat(b).m - wstat(b).c) - (wstat(a).m - wstat(a).c) || Math.random() - .5);
   R = {mode: 'drill', endless: false, hub, qs: list, i: 0, correct: 0, streak: 0, lastHr: null, results: [], hinted: false};
   $('#progwrap').style.display = ''; setScene(true);
-  document.querySelector('.app').classList.remove('wide'); $('#s-round').classList.remove('two-col');
   show('s-round'); nextQ();
 }
 function nextQ(){
@@ -1544,19 +1553,15 @@ function nextQ(){
     const randomKanji = () => { const cand = HUBS.filter(h => h !== R.last); return cand.length ? cand[Math.floor(Math.random() * cand.length)] : HUBS[0]; };
     let item;
     if (R.mode === 'sentences') item = choose(byLesson(SENT, sentenceLesson), s => s[0], () => { const s = SENT[R.sentIdx[R.sp % R.sentIdx.length]]; R.sp++; return s; });
-    else if (R.mode === 'story') item = choose(byLesson(STOR, storyLesson), storyId, () => { const st = STOR[R.storyIdx[R.tp % R.storyIdx.length]]; R.tp++; return st; });
     else if (R.mode === 'fill' || R.mode === 'sort') { item = choose(HUBS, h => h.ch, randomKanji); R.last = item; }
     else { item = choose(R.pool, w => w.w, () => weightedWord(R.pool, R.last)); R.last = item; }
 
-    const blanks = R.results.length ? `${R.correct}/${R.results.length} blanks` : '';
     const usual = R.mode === 'fill' ? `${R.results.length} kanji · ${R.correct} clean`
       : R.mode === 'sort' ? `${R.results.length} sorted · ${R.correct} clean`
-      : R.mode === 'story' ? (progress ? blanks : `story ${R.tp} of ${STOR.length}${blanks ? ` · ${blanks}` : ''}`)
       : info;
     $('#round-info').innerHTML = progress ? `${progress}${usual ? ` · ${usual}` : ''}` : usual;
 
     if (R.mode === 'sentences') return qSentence(item);
-    if (R.mode === 'story') return qStory(item);
     if (R.mode === 'fill') return qFill(item);
     if (R.mode === 'sort') return qSort(item);
     ({words: qWord, cloze: qCloze, build: qBuild, type: qType})[R.mode](item);
@@ -1608,9 +1613,12 @@ function qType(w){
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); e.stopPropagation(); check(); } });
 }
 /* ---- MODE: read sentences ---- */
+/* Markup → tokens. [written|reading] is a word with furigana; [written|reading|*]
+   marks the target word; [written|reading|*base] marks it and names its base form
+   (見ました → 見る), so its meaning can be looked up. */
 function parseSentence(str){
-  const toks = []; const re = /\[([^|\]]+)\|([^|\]]+)(\|\*)?\]|([^\[]+)/g; let m;
-  while ((m = re.exec(str))) toks.push(m[1] ? {t: m[1], r: m[2], target: !!m[3]} : {t: m[4]});
+  const toks = []; const re = /\[([^|\]]+)\|([^|\]]+)(\|\*([^\]]*))?\]|([^\[]+)/g; let m;
+  while ((m = re.exec(str))) toks.push(m[1] ? {t: m[1], r: m[2], target: !!m[3], base: m[4] || m[1]} : {t: m[5]});
   return toks;
 }
 function qSentence(S){
@@ -1832,71 +1840,139 @@ function wordBreakdown(w){
 }
 
 /* ---- MODE: story time (numbered kanji in a paragraph, fill in every reading) ---- */
-function qStory(S){
-  const toks = parseSentence(S.s);
-  let n = 0; const targets = [];
-  const body = toks.map((t, i) => {
-    if (!t.r) return t.t;
-    if (t.target) { n++; targets.push({n, w: t.t, r: t.r, hinted: false}); return `<span class="num" data-n="${n}">${CIRC[n]}</span><ruby class="stg" data-n="${n}">${t.t}<rt>${t.r}</rt></ruby>`; }
-    return `<ruby class="s" data-i="${i}">${t.t}<rt>${t.r}</rt></ruby>`;
-  }).join('');
-  const spoken = toks.map(t => t.r || t.t).join('');
-  $('#q').innerHTML = `<div class="instr">Read the story, then write each numbered word's reading in hiragana. Tap any other kanji for furigana.</div>
-    <div class="storyhead"><div><b class="kj">${S.t}</b><span>${S.en}</span></div><button class="listen" id="sread">🔊 読む</button></div>
-    <div class="story kj">${body}</div>`;
-  $('#sread').onclick = () => speak(spoken, 0.85);
-  $('#answers').innerHTML = `<div class="blanks">${targets.map(t => `<label class="blank-row" data-n="${t.n}"><span class="bn">${CIRC[t.n]}</span><input class="bin" type="text" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ひらがな" aria-label="reading ${t.n}"><span class="bres"></span></label>`).join('')}</div>
-    <div class="row" style="justify-content:center"><button class="btn primary" id="scheck">答え合わせ · Check</button></div>`;
-  document.querySelectorAll('#q ruby.s').forEach(el => el.onclick = () => el.classList.add('rv'));
-  document.querySelectorAll('#q ruby.stg, #q .num').forEach(el => el.onclick = () => {
-    const i = +el.dataset.n; const t = targets[i - 1]; if (!t || t.done) return;
-    t.hinted = true; R.hinted = true;
-    document.querySelector(`#q ruby.stg[data-n="${i}"]`).classList.add('rv');
-    $('#hint').innerHTML = `${CIRC[i]} <span class="kj">${t.w}</span> — ${t.r}`;
+/* ================= STORY TIME =================
+   One story per lesson (stories in yomikata-content.js), using every word the
+   book highlights in that lesson. With more than one lesson switched on, a row
+   of lesson buttons picks which story to read, one at a time.
+   Tap a word once: its furigana shows. Tap it again: a bubble with its meaning
+   appears over it and fades after a couple of seconds. ★ words are highlighted. */
+
+// Every word and kanji meaning in the book, whatever lessons are switched on, so
+// a story can explain words from earlier lessons too. A word's first lesson wins.
+const BOOK_WORDS = {}, BOOK_KANJI = {};
+Object.keys(C.lessons).map(Number).sort((a, b) => a - b).forEach(lessonNumber => C.lessons[lessonNumber].forEach(hub => {
+  if (!BOOK_KANJI[hub.ch]) BOOK_KANJI[hub.ch] = hub.mn;
+  hub.words.forEach(([written, reading, meaning]) => {
+    if (!BOOK_WORDS[written]) BOOK_WORDS[written] = {reading: reading.replace(/\./g, ''), meaning, lesson: lessonNumber};
   });
-  const rows = [...$('#answers').querySelectorAll('.blank-row')];
-  rows.forEach((row, idx) => row.querySelector('.bin').addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
-      e.preventDefault(); e.stopPropagation();
-      const next = rows[idx + 1]; if (next) next.querySelector('.bin').focus(); else $('#scheck').click();
-    }
-  }));
-  rows[0] && rows[0].querySelector('.bin').focus();
-  $('#scheck').onclick = () => {
-    if ($('#scheck').disabled) return;
-    $('#scheck').disabled = true;
-    document.querySelectorAll('#q ruby').forEach(el => el.classList.add('rv'));
-    let got = 0; const missed = [];
-    targets.forEach((t, idx) => {
-      const row = rows[idx], inp = row.querySelector('.bin');
-      const ok = toHira(inp.value) === toHira(t.r);
-      inp.disabled = true; t.done = true;
-      row.classList.add(ok ? 'right' : 'wrong');
-      row.querySelector('.bres').innerHTML = ok
-        ? `<span class="kj">${t.w}</span> ${t.r} ✓${t.hinted ? ' <i class="others">(hint)</i>' : ''}`
-        : `<span class="kj">${t.w}</span> <b>${t.r}</b>${inp.value.trim() ? ` <s>${inp.value}</s>` : ''}`;
-      const base = STORY_BASE[t.w] || t.w;
-      const ref = HUB_WORDS.find(w => w.w === base) || null;
-      if (ref) { const st = wstat(ref); if (ok && !t.hinted) st.c++; else if (!ok) st.m++; }
-      if (ok) got++; else missed.push({t, ref});
-      R.results.push({a: {w: ref, written: t.w, r: t.r, m: ref ? ref.m : '', hub: ref ? ref.hub : null, hr: ref ? ref.hr : null}, ok});
-      if (ok) R.correct++;
-    });
-    save();
-    const clean = got === targets.length;
-    const fb = $('#fb');
-    if (clean) {
-      const pr = GameVoice.praise({silent: true}); GameVoice.sfx.fanfare(); setTimeout(() => GameVoice.say(pr.jp, {rate: 1}), 500);
-      fb.className = 'fb show ok pop';
-      fb.innerHTML = `<div class="head">${pr.jp} <small class="en">${pr.en}</small></div><div class="sub">All ${targets.length} readings right.</div><div class="tip">${S.tr}</div>`;
-    } else {
-      GameVoice.sfx.wrong();
-      fb.className = 'fb show bad pop';
-      fb.innerHTML = `<div class="head">${got} / ${targets.length}</div><div class="sub">${S.tr}</div>` +
-        missed.map(m => m.ref ? `<div class="formnote">${CIRC[m.t.n]} <span class="kj">${m.t.w}</span> ${m.t.r}${m.ref.w !== m.t.w ? ` — from <span class="kj">${m.ref.w}</span> ${m.ref.r}` : ''}</div>` + wordBreakdown(m.ref) : `<div class="tip"><div class="bdt"><span class="kj">${m.t.w}</span> = ${m.t.r}</div></div>`).join('');
-    }
-    $('#nextrow').style.display = 'flex'; $('#btn-next').focus();
+}));
+const kanjiMeaning = ch => BOOK_KANJI[ch] || OTHER[ch] || '';
+
+const STORY_TIP_MS = 2600;   // how long the meaning bubble stays up
+let STORY_OPEN = false;      // is the Story time screen showing
+let storyLessonShown = null; // which lesson's story is on screen
+let storyTokens = [];        // the story, parsed into words and plain text
+let storyTipTimer = null;
+
+function openStoryTime(){
+  const lessonsWithStories = STOR.map(story => story.lesson);
+  if (!lessonsWithStories.length) return;
+  // Reopen the last story read if its lesson is still switched on; otherwise the first lesson
+  if (!lessonsWithStories.includes(storyLessonShown)) {
+    storyLessonShown = lessonsWithStories.includes(P.storyLesson) ? P.storyLesson : lessonsWithStories[0];
+  }
+  show('s-story'); STORY_OPEN = true;
+  renderStoryTime();
+}
+function leaveStoryTime(){
+  STORY_OPEN = false;
+  clearTimeout(storyTipTimer);
+  try { speechSynthesis.cancel(); } catch(e) {}
+}
+
+function renderStoryTime(){
+  const lessons = STOR.map(story => story.lesson);
+  const story = STOR.find(s => s.lesson === storyLessonShown);
+
+  // Lesson buttons, centered; only worth showing when there's more than one lesson
+  const row = $('#st-lessons');
+  row.hidden = lessons.length < 2;
+  row.innerHTML = `<span class="stl-label">Lesson</span>` + lessons.map(n =>
+    `<button class="lp${n === storyLessonShown ? ' on' : ''}" role="radio" aria-checked="${n === storyLessonShown}" data-lesson="${n}">${n}</button>`).join('');
+  row.querySelectorAll('button').forEach(button => button.onclick = () => {
+    const picked = +button.dataset.lesson;
+    if (picked === storyLessonShown) return;
+    storyLessonShown = picked; P.storyLesson = picked; save();
+    clearTimeout(storyTipTimer);
+    try { speechSynthesis.cancel(); } catch(e) {}
+    renderStoryTime();
+  });
+
+  // Title and tools: read aloud, all furigana on/off, English on/off
+  const allFurigana = !!P.storyAllFurigana;
+  $('#st-head').innerHTML = `<div><b class="kj">${story.t}</b><span>第${story.lesson}課 · ${story.en}</span></div>
+    <div class="st-tools">
+      <button class="lp" id="st-read" title="Read the story aloud (tap again to stop)">🔊 読む</button>
+      <button class="lp${allFurigana ? ' on' : ''}" id="st-furi" aria-pressed="${allFurigana}" title="Show furigana on every word">あ Furigana</button>
+      <button class="lp" id="st-en" aria-pressed="false" title="Show the English translation">EN</button>
+    </div>`;
+
+  // The story: ★ words highlighted, other kanji words dotted; every word tappable
+  storyTokens = parseSentence(story.s);
+  const body = $('#st-body');
+  body.classList.toggle('allfuri', allFurigana);
+  body.innerHTML = storyTokens.map((token, i) => token.r
+    ? `<ruby class="${token.target ? 'hlw' : 's'}" data-i="${i}">${token.t}<rt>${token.r}</rt></ruby>`
+    : token.t).join('') + `<div class="storytip" id="st-tip" role="status" aria-live="polite"></div>`;
+  body.onclick = event => {
+    const word = event.target.closest('ruby');
+    if (!word) return;
+    const furiganaShowing = word.classList.contains('rv') || body.classList.contains('allfuri');
+    if (!furiganaShowing) word.classList.add('rv');            // first tap: reading
+    else showStoryTip(word, storyTokens[+word.dataset.i]);      // second tap: meaning
   };
+
+  const translation = $('#st-tr');
+  translation.hidden = true; translation.textContent = story.tr;
+
+  $('#st-read').onclick = () => readStoryAloud();
+  $('#st-furi').onclick = () => {
+    P.storyAllFurigana = !P.storyAllFurigana; save();
+    body.classList.toggle('allfuri', P.storyAllFurigana);
+    $('#st-furi').classList.toggle('on', P.storyAllFurigana); $('#st-furi').setAttribute('aria-pressed', P.storyAllFurigana);
+  };
+  $('#st-en').onclick = () => {
+    translation.hidden = !translation.hidden;
+    $('#st-en').classList.toggle('on', !translation.hidden); $('#st-en').setAttribute('aria-pressed', !translation.hidden);
+  };
+}
+
+/* The meaning bubble. A word from the book's lists shows its dictionary form,
+   reading and meaning; anything else (a conjugated form we don't list, a name)
+   falls back to what each of its kanji means. */
+function showStoryTip(word, token){
+  const tip = $('#st-tip');
+  const entry = BOOK_WORDS[token.base] || BOOK_WORDS[token.t];
+  if (entry) {
+    const shownWord = BOOK_WORDS[token.base] ? token.base : token.t;
+    tip.innerHTML = `<div class="tip-word"><span class="kj">${shownWord}</span><span class="kj tip-r">${entry.reading}</span>${token.target ? `<span class="tip-star">★ 第${entry.lesson}課</span>` : ''}</div>
+      <div class="tip-mean">${entry.meaning}</div>` +
+      (shownWord !== token.t ? `<div class="tip-form"><span class="kj">${token.t}</span> is a form of <span class="kj">${shownWord}</span></div>` : '');
+  } else {
+    const kanjiNotes = [...token.t].filter(isKanji).map(ch => `<span class="kj">${ch}</span> ${kanjiMeaning(ch) || '…'}`);
+    tip.innerHTML = `<div class="tip-word"><span class="kj">${token.t}</span><span class="kj tip-r">${token.r}</span></div>
+      <div class="tip-mean">${kanjiNotes.join(' · ')}</div>`;
+  }
+  // Sit just above the word (below it if there's no room), kept inside the story's edges
+  const area = $('#st-body').getBoundingClientRect(), spot = word.getBoundingClientRect();
+  tip.classList.add('show');
+  const left = Math.max(0, Math.min(spot.left - area.left + spot.width / 2 - tip.offsetWidth / 2, area.width - tip.offsetWidth));
+  let top = spot.top - area.top - tip.offsetHeight - 6;
+  if (spot.top - tip.offsetHeight - 6 < 0) top = spot.bottom - area.top + 6;
+  tip.style.left = `${left}px`; tip.style.top = `${top}px`;
+  clearTimeout(storyTipTimer);
+  storyTipTimer = setTimeout(() => tip.classList.remove('show'), STORY_TIP_MS);
+}
+
+/* Read the story aloud a sentence at a time (some browsers cut off one very long
+   utterance). Tapping 🔊 again while it's reading stops it. */
+function readStoryAloud(){
+  try { if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; } } catch(e) {}
+  const spoken = storyTokens.map(token => token.r || token.t).join('')
+    .replace(/「[\x20-\x7E]+」/g, '');                  // skip emoticons like 「(^_^)」
+  const sentences = spoken.split(/(?<=[。！？])/).map(s => s.trim()).filter(Boolean);
+  try { speechSynthesis.cancel(); } catch(e) {}
+  sentences.forEach(sentence => GameVoice.speak(sentence, {rate: 0.85}));
 }
 
 /* ---- MODE: write the readings (type on'yomi and kun'yomi from memory) ---- */
@@ -2723,6 +2799,7 @@ function slidePause(on){
 function stopSlides(){ clearSlideTimers(); try { speechSynthesis.cancel(); } catch(e) {} SLIDE = null; updateWakeLock(); renderHome(); show('s-home'); }
 $('#btn-slides').onclick = startSlides;
 $('#sl-close').onclick = stopSlides;
+$('#st-close').onclick = () => { renderHome(); show('s-home'); };
 $('#sl-sound').onclick = tapToSpeak;
 $('#sl-play').onclick = () => { slidePause(!SLIDE.paused); unlockSpeechFromTap(); updateWakeLock(); };
 $('#sl-next').onclick = () => { if (!SLIDE) return; clearSlideTimers(); SLIDE.hi++; SLIDE.ei = -1; step(true); unlockSpeechFromTap(); };

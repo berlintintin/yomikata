@@ -38,10 +38,11 @@
    - sentences    : ['…markup…', 'english', hubKanji, hubReading, lesson]
                     [chunk|reading] = tappable furigana, [chunk|reading|*] = the
                     word being quizzed.
-   - stories      : {t, en, lesson, s:'…same markup…', tr:'full translation'}
-                    [chunk|reading|*] marks each numbered blank.
-   - storyBase    : conjugated form in a story → its dictionary entry, so
-                    progress and the breakdown land on the right word
+   - stories      : {lesson, t, en, s:'…same markup…', tr:'full translation'}
+                    One per lesson for Story time, using every highlighted word
+                    of that lesson. [chunk|reading|*] marks a highlighted word;
+                    [chunk|reading|*base] marks one in another form, e.g.
+                    [見ました|みました|*見る], so its meaning can be looked up.
    ============================================================================= */
 
 window.YOMIKATA_CONTENT = (function () {
@@ -553,35 +554,207 @@ window.YOMIKATA_CONTENT = (function () {
  ['[切手|きって|*]を[三|さん]まい[買いました|かいました]。','I bought three stamps.','切','きっ']
 ];
 
-  /* Stories: {t, en, lesson, s, tr} */
+  /* Stories: one per lesson, using every word highlighted in that lesson.
+     {lesson, t: Japanese title, en: English title, s: the story, tr: translation}
+     In s:  [written|reading]        any kanji word: tap for furigana, again for meaning
+            [written|reading|*]      a highlighted word, as the book writes it
+            [written|reading|*base]  a highlighted word in another form (見ました → 見る)
+     Kanji outside the highlighted words come from that lesson or earlier ones;
+     anything later is written in hiragana, the way Genki's own readings do it. */
   const stories = [
- {t:'好きな食べ物', en:'Food I like', lesson:13,
-  s:'[毎日|まいにち]、[朝ご飯|あさごはん|*]と[昼ご飯|ひるごはん|*]は[家|いえ]で[食べます|たべます]。[晩ご飯|ばんごはん|*]は[外|そと]で[食べる|たべる]ことが[多い|おおい]です。[特に|とくに|*][日本|にほん]の[料理|りょうり|*]が[好き|すき]です。[安い|やすい|*][店|みせ]で[牛肉|ぎゅうにく|*]や[焼き鳥|やきとり|*]を[買って|かって]、[家|いえ]で[作ります|つくります]。',
-  tr:'Every day I eat breakfast and lunch at home. Dinner I often eat out. I especially like Japanese cooking. I buy beef and yakitori at a cheap shop and make them at home.'},
- {t:'空港で', en:'At the airport', lesson:13,
-  s:'[先週|せんしゅう]、[海|うみ|*]の[近く|ちかく]の[空港|くうこう|*]に[行きました|いきました]。[飛行機|ひこうき]は[昼|ひる|*]に[着きました|つきました|*]。その[日|ひ]は[空|そら|*]があおくて、[気分|きぶん]がよかったです。[同じ|おなじ|*][飛行機|ひこうき]に[同級生|どうきゅうせい|*]がいて、びっくりしました。',
-  tr:'Last week I went to the airport near the sea. The plane arrived at noon. That day the sky was blue and I felt good. A classmate was on the same plane, which surprised me.'},
- {t:'悪い一日', en:'A bad day', lesson:13,
-  s:'[今日|きょう]は[気分|きぶん]が[悪い|わるい|*][日|ひ]でした。[体|からだ|*]がおもくて、[昼休み|ひるやすみ|*]に[昼寝|ひるね|*]をしました。[晩ご飯|ばんごはん|*]も[食べません|たべません]でした。でも[明日|あした]は[同じ|おなじ|*]ことがないと[思います|おもいます]。[無理な|むりな|*]ことはしません。',
-  tr:'Today was a day when I felt unwell. My body felt heavy, so I took a nap during the lunch break. I did not eat dinner either. But I think tomorrow will not be the same. I will not overdo it.'},
- {t:'留学生の一日', en:"An exchange student's day",
-  s:'[去年|きょねん|*]、アメリカから[日本|にほん]に[来ました|きました]。[今|いま]、[大学|だいがく]の[留学生|りゅうがくせい|*]です。[毎日|まいにち][電車|でんしゃ]に[乗って|のって|*]、[学校|がっこう]に[行きます|いきます]。[朝|あさ]、[時間|じかん]がなくて[急いで|いそいで|*]いるときは、[特急|とっきゅう|*]に[乗ります|のります]。[日本語|にほんご]の[先生|せんせい]はとても[親切な|しんせつな|*][人|ひと]です。でも[発音|はつおん|*]がまだむずかしいです。',
-  tr:'Last year I came to Japan from America. Now I am an exchange student at a university. Every day I ride the train and go to school. In the morning, when I have no time and am in a hurry, I take the super express. My Japanese teacher is a very kind person. But the pronunciation is still hard.'},
- {t:'私の家族', en:'My family',
-  s:'[私|わたし]の[家族|かぞく|*]は[四人|よにん]です。[父親|ちちおや|*]は[医者|いしゃ|*]で、[母親|ははおや|*]は[書店|しょてん|*]ではたらいています。[両親|りょうしん|*]はとても[楽しい|たのしい|*][人|ひと]たちです。[週末|しゅうまつ]、よくいっしょに[水族館|すいぞくかん|*]に[行きます|いきます]。[私|わたし]は[魚|さかな]がすきですから、[本当に|ほんとうに|*][楽|たの]しいです。',
-  tr:'There are four people in my family. My father is a doctor, and my mother works at a bookstore. My parents are very fun people. On weekends we often go to the aquarium together. I like fish, so it is really fun.'},
- {t:'音楽が好きな人', en:'Someone who loves music',
-  s:'[彼女|かのじょ|*]は[音楽|おんがく|*]が[好き|すき]です。[十代|じゅうだい|*]のときから[楽器|がっき|*]をひいています。[英語|えいご|*]の[歌|うた]もよくうたいますが、[発音|はつおん|*]がむずかしいと[言って|いって]います。[先月|せんげつ]、[急に|きゅうに|*][上手|じょうず]になりました。[彼氏|かれし|*]も[楽器|がっき]をひきますが、[音|おと|*]が[大きい|おおきい]です。',
-  tr:'She loves music. She has been playing an instrument since her teens. She often sings English songs too, but she says the pronunciation is hard. Last month she suddenly got good at it. Her boyfriend plays an instrument as well, but his sound is loud.'},
- {t:'駅で', en:'At the station',
-  s:'[先週|せんしゅう]、[駅|えき]の[売店|ばいてん|*]で[お弁当|おべんとう|*]を[買いました|かいました]。それから[切符|きっぷ|*]を[買って|かって]、[電車|でんしゃ]に[乗りました|のりました|*]。[店員|てんいん|*]さんはとても[親切|しんせつ|*]でした。[時代|じだい|*]がかわっても、[旅行|りょこう]は[楽しい|たのしい|*]です。',
-  tr:'Last week I bought a boxed lunch at the kiosk in the station. Then I bought a ticket and got on the train. The clerk was very kind. Even though the times have changed, travel is fun.'},
- {t:'歯医者に行った日', en:'The day I went to the dentist',
-  s:'[歯|は]がいたかったので、[歯医者|はいしゃ|*]に[行きました|いきました]。そのお[医者|いしゃ|*]さんは[若者|わかもの|*]でしたが、とても[親切|しんせつ|*]でした。[過去|かこ|*]にも[二回|にかい][行った|いった]ことがあります。[家|いえ]に[帰った|かえった]とき、[家族|かぞく]はみんな[留守|るす|*]でした。[代わりに|かわりに|*][友だち|ともだち]が[来て|きて]くれました。',
-  tr:'My tooth hurt, so I went to the dentist. The doctor there was a young person, but he was very kind. I have been there twice before as well. When I got home, my whole family was out. A friend came over instead.'}
+ {lesson:3, t:'たけしさんと一万円', en:'Takeshi and ten thousand yen',
+  s:'たけしさんは[三年生|さんねんせい|*]です。まいあさ[七時|しちじ|*]におきます。[八時|はちじ|*]にだいがくへいきます。じゅぎょうは[九時|くじ|*]から[十二時|じゅうにじ]までです。[一時|いちじ|*]にひるごはんをたべます。[二時|にじ|*]にとしょかんでべんきょうします。べんきょうの[時間|じかん|*]はながいです。きょうはテストがありました。[百|ひゃく|*]てんでした！' +
+    '[三時|さんじ|*]にデパートへいきます。さいふに[一万|いちまん|*][円|えん]あります。いい[時計|とけい|*]は[十万|じゅうまん|*][円|えん]です。[百万|ひゃくまん|*][円|えん]の[時計|とけい]もあります！やすい[時計|とけい]は[八千|はっせん|*][円|えん]です。でも、たけしさんは[時計|とけい]をかいません。[三千|さんぜん|*][円|えん]のほんをかいます。' +
+    '[四時|よじ|*]にカフェへいきます。コーヒーは[三百|さんびゃく|*][円|えん]、ケーキは[六百|ろっぴゃく|*][円|えん]、サンドイッチは[八百|はっぴゃく|*][円|えん]です。ぜんぶで[千|せん|*][七百|ななひゃく][円|えん]です。たけしさんは[千円|せんえん|*]さつを[二|に]まいだします。おつりは[三百|さんびゃく][円|えん]です。' +
+    '[五時|ごじ|*]にうちへかえります。おとうとがかずをかぞえます。「[一|いち|*]、[二|に|*]、[三|さん|*]、[四|よん|*]、[五|ご|*]、[六|ろく|*]、[七|しち|*]、[八|はち|*]、[九|きゅう|*]、[十|じゅう|*]！」[六時|ろくじ|*]にばんごはんをたべます。おとうとに[百円|ひゃくえん|*]のおかしをあげます。[十時|じゅうじ|*]にねます。',
+  tr:'Takeshi is a third-year student. Every morning he gets up at seven. At eight he goes to the university. Classes are from nine to twelve. At one he eats lunch. At two he studies at the library. Study time is long. Today there was a test. He got a hundred points! At three he goes to a department store. He has ten thousand yen in his wallet. A nice watch is a hundred thousand yen. There is even a one-million-yen watch! A cheap watch is eight thousand yen. But Takeshi does not buy a watch. He buys a three-thousand-yen book. At four he goes to a café. Coffee is 300 yen, cake is 600 yen, and a sandwich is 800 yen. Altogether it is 1,700 yen. Takeshi takes out two thousand-yen bills. His change is 300 yen. At five he goes home. His little brother counts: "One, two, three, four, five, six, seven, eight, nine, ten!" At six they eat dinner. He gives his brother a hundred-yen snack. At ten he goes to bed.'},
+
+ {lesson:4, t:'メアリーさんの日記', en:"Mary's diary",
+  s:'わたしは[日本|にほん|*]にいます。[日本語|にほんご|*]をべんきょうしています。[毎日|まいにち|*]、[日記|にっき|*]をかきます。' +
+    '[一月|いちがつ|*][十日|とおか]、[月曜日|げつようび|*]。がっこうで[日本語|にほんご]のクラスがありました。[日本人|にほんじん|*]のともだちとたくさんはなしました。' +
+    '[火曜日|かようび|*]。としょかんで[本|ほん|*]をよみました。つくえの[上|うえ|*]に[本|ほん]がたくさんありました。つくえの[下|した|*]にねこがいました！' +
+    '[水曜日|すいようび|*]。プールでおよぎました。[水|みず|*]はとてもつめたかったです。' +
+    '[木曜日|もくようび|*]。[中国|ちゅうごく|*]のりゅうがくせいにあいました。[この人|このひと|*]はとてもおもしろいです。' +
+    '[金曜日|きんようび|*]。[三時半|さんじはん|*]にデパートへいきました。デパートの[中|なか|*]はあたたかかったです。らいげつ、ハワイへいきます。だから、[水着|みずぎ|*]をかいました。' +
+    '[土曜日|どようび|*]。[一人で|ひとりで|*]えいがをみました。' +
+    '[日曜日|にちようび|*]。うちでゆっくりしました。たのしいいっしゅうかんでした。',
+  tr:'I am in Japan. I am studying Japanese. Every day I write in my diary. January 10, Monday. I had Japanese class at school. I talked a lot with my Japanese friends. Tuesday. I read books at the library. There were lots of books on the desk. There was a cat under the desk! Wednesday. I swam in the pool. The water was very cold. Thursday. I met an international student from China. This person is very interesting. Friday. At three thirty I went to a department store. Inside the department store it was warm. Next month I am going to Hawaii, so I bought a swimsuit. Saturday. I saw a movie by myself. Sunday. I relaxed at home. It was a fun week.'},
+
+ {lesson:5, t:'山の旅行', en:'A trip to the mountains',
+  s:'[私|わたし|*]はせんしゅう、[山田さん|やまださん|*]と[田中さん|たなかさん|*]と[旅行|りょこう|*]に[行きました|いきました|*行く]。[天気|てんき|*]がとてもよかったです。' +
+    '[一日|いちにち]めは[山|やま|*]にのぼりました。[山|やま]の[上|うえ]から[川|かわ|*]を[見ました|みました|*見る]。とてもきれいでした。[気持ち|きもち|*]がよかったです。' +
+    'ひるに、[山|やま]の[食堂|しょくどう|*]で[山川さん|やまかわさん|*]にあいました。[山川さん|やまかわさん]はとても[元気な|げんきな|*][人|ひと]です。[食堂|しょくどう]の[食べ物|たべもの|*]はおいしかったです。[私|わたし]はそばを[食べました|たべました|*食べる]。[飲み物|のみもの|*]はおちゃでした。[山田さん|やまださん]はおちゃを[三|さん]ばい[飲みました|のみました|*飲む]。' +
+    'よる、ホテルで[女の人|おんなのひと|*]と[男の人|おとこのひと|*]がうたをうたいました。[十一時|じゅういちじ]にへやの[電気|でんき|*]をけして、ねました。' +
+    'つぎの[日|ひ]の[朝食|ちょうしょく|*]はパンとたまごでした。それから、まちの[銀行|ぎんこう|*]に[行って|いって]、おかねをおろしました。' +
+    '[今日|きょう|*]、うちにかえりました。[今|いま|*]、[旅行|りょこう]のしゃしんを[見て|みて]います。とてもたのしい[旅行|りょこう]でした。',
+  tr:'Last week I went on a trip with Ms. Yamada and Mr. Tanaka. The weather was very good. On the first day we climbed a mountain. From the top of the mountain I saw a river. It was very pretty. It felt good. At noon, at the cafeteria on the mountain, we met Mr. Yamakawa. Mr. Yamakawa is a very energetic person. The cafeteria food was delicious. I ate soba. To drink we had tea. Ms. Yamada drank three cups of tea. At night at the hotel, a woman and a man sang songs. At eleven I turned off the light in my room and went to sleep. Breakfast the next day was bread and eggs. Then I went to a bank in town and took out money. Today I came home. Now I am looking at photos from the trip. It was a really fun trip.'},
+
+ {lesson:6, t:'東京のえき', en:'The station in Tokyo',
+  s:'[先週|せんしゅう|*]、[私|わたし]は[大学|だいがく|*]のともだちと[東京|とうきょう|*]に[出かけました|でかけました|*出かける]。[東京|とうきょう]のえきはとても[大きい|おおきい|*]です。[出口|でぐち|*]がたくさんあります。[東口|ひがしぐち|*]、[西口|にしぐち|*]、[南口|みなみぐち|*]、[北口|きたぐち|*]……。[大変な|たいへんな|*]えきです。' +
+    '[私|わたし]たちは[北口|きたぐち]で[先生|せんせい|*]をまちました。でも、[先生|せんせい]は[南口|みなみぐち]にいました！[十分|じゅっぷん|*]ぐらいまちました。' +
+    'それから、えきを[出て|でて|*出る]、[右|みぎ|*]にまがって、[左|ひだり|*]にまがって、[五分|ごふん|*]ぐらいあるきました。' +
+    '[先生|せんせい]の[学校|がっこう|*]はえきの[北|きた|*]にあります。えきの[南|みなみ|*]にはこうえんがあります。[東|ひがし|*]にはうみ、[西|にし|*]にはやまが[見えます|みえます]。' +
+    '[学校|がっこう]には[外国人|がいこくじん|*]の[学生|がくせい|*]がたくさんいます。みんな[大学生|だいがくせい|*]で、いろいろな[外国|がいこく|*]からきました。みんな[自分|じぶん|*]のくにのことをはなしてくれました。たのしい[一日|いちにち]でした。',
+  tr:"Last week I went out to Tokyo with friends from university. The station in Tokyo is very big. There are lots of exits: the East Exit, the West Exit, the South Exit, the North Exit... It is a tough station. We waited for our teacher at the North Exit. But the teacher was at the South Exit! We waited about ten minutes. Then we left the station, turned right, turned left, and walked about five minutes. The teacher's school is north of the station. South of the station there is a park. To the east you can see the sea, and to the west, mountains. There are lots of foreign students at the school. They are all college students, and they came from all kinds of foreign countries. They all told us about their own countries. It was a fun day."},
+
+ {lesson:7, t:'京子さん', en:'Kyoko',
+  s:'[京子|きょうこ|*]さんは[東京|とうきょう]の[高校|こうこう|*]の[二年生|にねんせい]です。[高校生|こうこうせい|*]は[毎日|まいにち]いそがしいです。' +
+    '[京子|きょうこ]さんの[お父さん|おとうさん|*]は[会社員|かいしゃいん|*]です。[大きい|おおきい][会社|かいしゃ|*]ではたらいています。[お母さん|おかあさん|*]は[大学|だいがく]の[先生|せんせい]で、[文学|ぶんがく|*]をおしえています。[京子|きょうこ]さんはよく「[父|ちち|*]も[母|はは|*]もいそがしいです」といいます。' +
+    '[京子|きょうこ]さんには[小さい|ちいさい|*]おとうとがいます。まだ[子ども|こども|*]です。' +
+    '[京子|きょうこ]さんは[英語|えいご|*]と[日本|にほん]の[文化|ぶんか|*]が[大|だい]すきです。' +
+    '[毎週|まいしゅう|*][日曜日|にちようび]、[京子|きょうこ]さんはうちのちかくの[神社|じんじゃ|*]に[行きます|いきます]。[神社|じんじゃ]に[入って|はいって|*入る]、おまいりをします。それから、ともだちに[会います|あいます|*会う]。' +
+    '[京子|きょうこ]さんはスマホがほしいです。でも、スマホはとても[高い|たかい|*]です。[京子|きょうこ]さんは[五時|ごじ]にうちに[帰ります|かえります|*帰る]。',
+  tr:'Kyoko is a second-year student at a high school in Tokyo. High school students are busy every day. Her father is an office worker. He works at a big company. Her mother is a university teacher and teaches literature. Kyoko often says, "My father and my mother are both busy." Kyoko has a little brother. He is still a child. Kyoko loves English and Japanese culture. Every Sunday Kyoko goes to the shrine near her house. She goes into the shrine and prays. Then she meets her friends. Kyoko wants a smartphone. But smartphones are very expensive. Kyoko goes home at five.'},
+
+ {lesson:8, t:'駅員の田中さん', en:'Tanaka the station attendant',
+  s:'[田中さん|たなかさん]は[駅員|えきいん|*]です。[田中さん|たなかさん]の[仕事|しごと|*]はとてもたいへんだと[思います|おもいます|*思う]。' +
+    'まいあさ[五時|ごじ]におきて、[自転車|じてんしゃ|*]でえきに[行きます|いきます]。[車|くるま|*]はもっていません。' +
+    'えきにはたくさんの[電車|でんしゃ|*]がきます。[私|わたし]は「[一日|いちにち]に[何人|なんにん|*]ぐらいの[人|ひと]がこのえきをつかいますか」と[聞きました|ききました|*聞く]。[田中さん|たなかさん]は「[十万人|じゅうまんにん]ぐらいです」と[言いました|いいました|*言う]。' +
+    '[休み|やすみ|*]の[日|ひ]、[田中さん|たなかさん]はあさ[新聞|しんぶん|*]を[読みます|よみます|*読む]。それから、[新しい|あたらしい|*]りょうりを[作ります|つくります|*作る]。しゃしんもすきです。[田中さん|たなかさん]の[作品|さくひん|*]はとてもきれいです。' +
+    'きのう、[田中さん|たなかさん]はかぜで[仕事|しごと]を[休みました|やすみました|*休む]。[私|わたし]は[電話|でんわ|*]で「だいじょうぶですか。あしたは[何時|なんじ|*]に[仕事|しごと]に[行きますか|いきますか]」と[聞きました|ききました]。[田中さん|たなかさん]は「あしたも[休みます|やすみます]。[次|つぎ|*]の[休み|やすみ]は[何|なに|*]をしましょうか」と[言っていました|いっていました]。',
+  tr:'Mr. Tanaka is a station attendant. I think his job is really tough. Every morning he gets up at five and goes to the station by bicycle. He does not have a car. Lots of trains come to the station. I asked, "About how many people use this station in a day?" Mr. Tanaka said, "About a hundred thousand." On his days off, Mr. Tanaka reads the newspaper in the morning. Then he makes new dishes. He likes photography too. His work is very beautiful. Yesterday Mr. Tanaka took the day off work with a cold. I asked him on the phone, "Are you all right? What time are you going to work tomorrow?" He said, "I am taking tomorrow off too. What shall I do on my next day off?"'},
+
+ {lesson:9, t:'有名な作家', en:'A famous author',
+  s:'[私|わたし]の[親友|しんゆう|*]のマリアさんは[有名な|ゆうめいな|*][作家|さっか|*]です。マリアさんの[名前|なまえ|*]はみんな[知って|しって|*知る]います。マリアさんは[来週|らいしゅう|*][来日|らいにち|*]します。[日本|にほん]に[一週間|いっしゅうかん|*]います。マリアさんの[家族|かぞく|*]も[来ます|きます|*]。' +
+    'マリアさんは[少女|しょうじょ|*]のとき、[古代|こだい|*]の[話|はなし|*]が[大|だい]すきでした。はじめての[本|ほん]は、[少年|しょうねん|*]と[白鳥|はくちょう|*]の[話|はなし]です。[白い|しろい|*][白鳥|はくちょう]が[人間|にんげん|*]になる[話|はなし]です。マリアさんは[白|しろ|*]がすきです。マリアさんの[家|いえ|*]も[白|しろ]です。[今|いま]は[新しい|あたらしい][本|ほん]を[書いて|かいて|*書く]います。' +
+    'マリアさんは[毎日|まいにち]、[日本語|にほんご]の[教科書|きょうかしょ|*]と[辞書|じしょ|*]で[二時間|にじかん|*]べんきょうしています。でも、[会話|かいわ|*]はまだむずかしいと[言って|いって]います。[日本語|にほんご]は[少し|すこし|*][話す|はなす|*]ことができます。' +
+    '[日本|にほん]には、マリアさんの[友だち|ともだち|*]や[知り合い|しりあい|*]はまだ[少ない|すくない|*]です。だから、[私|わたし]の[友人|ゆうじん|*]をしょうかいします。[友人|ゆうじん]の[知人|ちじん|*]は[中古|ちゅうこ|*]の[本|ほん]のみせをしています。みせは[大学|だいがく]とこうえんの[間|あいだ|*]にあります。[古い|ふるい|*][本|ほん]がたくさんあります。みせの[前|まえ|*]には[白い|しろい]ねこがいます。ねこはいつも[本|ほん]の[後ろ|うしろ|*]でねています。マリアさんにも[後で|あとで|*][見せたい|みせたい]です。' +
+    'マリアさんが[来る|くる|*][日|ひ]、[私|わたし]は[午前中|ごぜんちゅう|*]に[家事|かじ|*]をします。ひこうきは[午前|ごぜん|*][十一時|じゅういちじ]につきます。[正午|しょうご|*]にいっしょにひるごはんを[食べます|たべます]。[午後|ごご|*]は[図書館|としょかん|*]に[行きます|いきます]。マリアさんの[本|ほん]が[図書館|としょかん]にあるからです。' +
+    'でも、きょうは[雨|あめ|*]です。[山田さん|やまださん]は「[雨|あめ]がたくさんふっていますね。ひこうきは[来ない|こない|*]と[思います|おもいます]」と[言いました|いいました]。[図書館|としょかん]に[電話|でんわ]をすると、[図書館|としょかん]の[人|ひと]は「[少々|しょうしょう|*]おまちください」と[言いました|いいました]。' +
+    '[最後に|さいごに|*]、マリアさんに[一つ|ひとつ]ききたいです。「つぎの[本|ほん]は、[何|なん]の[話|はなし]ですか。」',
+  tr:'My best friend Maria is a famous author. Everyone knows her name. Next week Maria is coming to Japan. She will be in Japan for one week. Her family is coming too. When she was a girl, Maria loved stories of ancient times. Her first book is a story about a boy and a swan: a white swan that becomes a human. Maria likes white. Her house is white too. Now she is writing a new book. Every day Maria studies for two hours with a Japanese textbook and a dictionary. But she says conversation is still hard. She can speak a little Japanese. Maria does not have many friends or acquaintances in Japan yet, so I will introduce my friend. My friend\'s acquaintance runs a secondhand bookshop. The shop is between the university and the park. It has lots of old books. In front of the shop there is a white cat. The cat always sleeps behind the books. I want to show Maria later too. On the day Maria comes, I will do housework in the morning. The plane arrives at 11 a.m. At noon we will eat lunch together. In the afternoon we will go to the library, because Maria\'s books are there. But today it is raining. Ms. Yamada said, "It is raining a lot. I don\'t think the plane will come." When I called the library, the librarian said, "Just a moment, please." Lastly, there is one thing I want to ask Maria: "What is your next book about?"'},
+
+ {lesson:10, t:'雪の町のお正月', en:'New Year in a snowy town',
+  s:'[私|わたし]は[北|きた]の[小さい|ちいさい][町|まち|*]に[住んで|すんで|*住む]います。[今年|ことし|*]の[お正月|おしょうがつ|*]は[雪|ゆき|*]がたくさんふりました。' +
+    '[毎朝|まいあさ|*]、[家|いえ]の[前|まえ]の[道|みち|*]の[雪|ゆき]をかきます。[朝|あさ|*]はとてもさむいですが、[夜明け|よあけ|*]の[町|まち]はとてもきれいです。[家|いえ]の[前|まえ]には[大きい|おおきい][木|き]が[立って|たって|*立つ]います。[木|き]の[上|うえ]にも[雪|ゆき]があります。' +
+    '[子ども|こども]たちは[新雪|しんせつ|*]の[上|うえ]で[長い|ながい|*][間|あいだ]あそびました。そして、[大きい|おおきい][雪だるま|ゆきだるま|*]を[作りました|つくりました]。' +
+    '[私|わたし]はかさを[持って|もって|*持つ]、[買い物|かいもの|*]に[行きました|いきました]。[町|まち]の[売店|ばいてん|*]でおもちを[売って|うって|*売る]いました。[私|わたし]はおもちを[買いました|かいました|*買う]。' +
+    '[父|ちち]は[自動車|じどうしゃ|*]の[売買|ばいばい|*]の[仕事|しごと]をしています。でも、[お正月|おしょうがつ]は[仕事|しごと]が[休み|やすみ]です。[家族|かぞく]みんな、[自由|じゆう|*]な[時間|じかん]がたくさんあります。' +
+    '[友だち|ともだち]がケーキを[持ってきました|もってきました|*持ってくる]。いっしょにねんがじょうを[書きました|かきました]。「この[住所|じゅうしょ|*]は[正しい|ただしい|*]ですか」と[友だち|ともだち]に[聞きました|ききました]。' +
+    '[夜|よる|*]、[家族|かぞく]でテレビを[見ました|みました]。[夜中|よなか|*]までおきていました。[今夜|こんや|*]も[雪|ゆき]がふると[思います|おもいます]。[来年|らいねん|*]もいい[年|とし|*]になるといいですね。',
+  tr:"I live in a small town in the north. This New Year it snowed a lot. Every morning I shovel the snow on the road in front of my house. Mornings are very cold, but the town at dawn is very beautiful. A big tree stands in front of my house. There is snow on top of the tree too. The children played on the new snow for a long time. Then they made a big snowman. I took an umbrella and went shopping. A stand in town was selling rice cakes. I bought some. My father's job is buying and selling cars. But at New Year his work is closed. The whole family has lots of free time. A friend brought a cake. Together we wrote New Year's cards. I asked my friend, \"Is this address right?\" At night the family watched TV. We stayed up until the middle of the night. I think it will snow tonight too. I hope next year is a good year too."},
+
+ {lesson:11, t:'川口市からの手紙', en:'A letter from Kawaguchi City',
+  s:'[山田さん|やまださん]、お[元気|げんき]ですか。[私|わたし]は[最近|さいきん|*]、[川口市|かわぐちし|*]に[住んで|すんで]います。[近所|きんじょ|*]の[人|ひと]はみんな[明るい|あかるい|*]です。[近所|きんじょ]のおばあさんは、[好意|こうい|*]でよくやさいをくれます。' +
+    '[私|わたし]のアパートは[小さい|ちいさい]ですが、[台所|だいどころ|*]は[大きい|おおきい]です。いい[所|ところ|*]です。[台所|だいどころ]で、[私|わたし]の[好物|こうぶつ|*]のカレーをよく[作ります|つくります]。' +
+    '[私|わたし]は[大学院|だいがくいん|*]で[勉強して|べんきょうして|*勉強する]います。[勉強|べんきょう]はたいへんですが、[毎日|まいにち][勉めて|つとめて|*勉める]います。[大学院|だいがくいん]の[先生|せんせい]はとても[有能な|ゆうのうな|*][人|ひと]ですが、ちょっと[強情な|ごうじょうな|*][人|ひと]です。いつも「[勤勉な|きんべんな|*][学生|がくせい]になりなさい」と[言います|いいます]。' +
+    '[先月|せんげつ]、[病気|びょうき|*]になって、[病院|びょういん|*]に[行きました|いきました]。でも、もう[元気|げんき]です。' +
+    '[家|いえ]の[近く|ちかく|*]には[美容院|びよういん|*]や[映画館|えいがかん|*]が[有ります|あります|*有る]。しゅうまつは[映画|えいが|*]を[見たり|みたり]、[市場|いちば|*]で[買い物|かいもの]をしたりします。[市場|いちば]の[近く|ちかく]の[市役所|しやくしょ|*]のちゅうしゃじょうは[有料|ゆうりょう|*]です。' +
+    '[川口市|かわぐちし]の[市長|しちょう|*]は、[前|まえ]は[歌手|かしゅ|*]だったそうです。[市長|しちょう]はよく[歌|うた|*]を[歌います|うたいます|*歌う]。[先週|せんしゅう]のサッカーのしあいでは、[国歌|こっか|*]を[歌いました|うたいました]。でも、[歌詞|かし|*]を[少し|すこし]まちがえました！[川口市|かわぐちし]のサッカーチームは[強い|つよい|*]です。とても[強力な|きょうりょくな|*]チームです。' +
+    '[近所|きんじょ]には[画家|がか|*]も[住んで|すんで]います。[画家|がか]は[古代|こだい]の[文明|ぶんめい|*]のえをかいています。[私|わたし]にえのことを[説明|せつめい|*]してくれました。[画家|がか]のおくさんは[手話|しゅわ|*]で[話します|はなします]。[私|わたし]も[手話|しゅわ]を[勉強|べんきょう]したいです。[手|て|*]で[話す|はなす]のはおもしろいと[思います|おもいます]。' +
+    '[私|わたし]の[好きな|すきな|*]ことは[折り紙|おりがみ|*]です。[和紙|わし|*]で[折り紙|おりがみ]を[作ります|つくります]。[紙|かみ|*]は[中国|ちゅうごく]の[古い|ふるい][発明|はつめい|*]です。それから、[大好きな|だいすきな|*][漫画|まんが|*]もたくさん[読みます|よみます]。[漫画|まんが]の[表紙|ひょうし|*]を[見る|みる]のも[好き|すき]です。[私|わたし]の[好み|このみ|*]はちょっと[古い|ふるい]です。' +
+    'よるは[川|かわ]に[月|つき]が[映って|うつって|*映る]、とてもきれいです。' +
+    '[来年|らいねん]、[外国|がいこく]へ[一人旅|ひとりたび|*]をする[計画|けいかく|*]があります。もう[旅券|りょけん|*]もあります。その[前|まえ]に、[山田さん|やまださん]といっしょに[古い|ふるい][旅館|りょかん|*]に[行きたい|いきたい]です。' +
+    'また[手紙|てがみ|*]を[書いて|かいて]くださいね。',
+  tr:'Dear Ms. Yamada, how are you? Recently I have been living in Kawaguchi City. The people in my neighborhood are all cheerful. An old woman in the neighborhood often gives me vegetables out of goodwill. My apartment is small, but the kitchen is big. It is a nice place. In the kitchen I often make curry, my favorite food. I am studying at graduate school. Studying is hard, but I try hard every day. My graduate school professor is a very talented person, but a bit stubborn. He always says, "Be a diligent student." Last month I got sick and went to the hospital. But I am fine now. Near my house there are beauty salons and a movie theater. On weekends I do things like watch movies and shop at the market. The parking lot at city hall near the market charges a fee. They say the mayor of Kawaguchi used to be a singer. The mayor often sings songs. At last week\'s soccer game he sang the national anthem. But he got some of the lyrics wrong! Kawaguchi\'s soccer team is strong. It is a very powerful team. A painter lives in my neighborhood too. The painter paints pictures of ancient civilizations. He explained his paintings to me. The painter\'s wife speaks in sign language. I want to study sign language too. I think talking with your hands is interesting. What I like is origami. I make origami with Japanese paper. Paper is an old Chinese invention. I also read lots of comics, which I love. I like looking at the comic covers too. My taste is a bit old-fashioned. At night the moon is reflected in the river, and it is very beautiful. Next year I am planning to travel alone abroad. I already have a passport. Before that, I want to go to an old Japanese inn with you. Please write me a letter again.'},
+
+ {lesson:12, t:'赤い牛', en:'The red cow',
+  s:'[昔々|むかしむかし|*]、[山|やま]の[近く|ちかく]の[小さい|ちいさい][町|まち]に、まじめな[男|おとこ]が[住んで|すんで]いました。[男|おとこ]は[毎朝|まいあさ][早起きして|はやおきして|*早起きする]、[一日中|いちにちじゅう]はたけで[働きました|はたらきました|*働く]。' +
+    '[男|おとこ]は[赤い|あかい|*][牛|うし|*]をかっていました。めずらしい[色|いろ|*]の[牛|うし]です。その[牛|うし]の[牛乳|ぎゅうにゅう|*]はとてもおいしかったです。[男|おとこ]は[牛|うし]が[大好き|だいすき]だったので、[牛肉|ぎゅうにく|*]は[食べませんでした|たべませんでした]。' +
+    'ある[日|ひ]、[男|おとこ]はいつもより[早い|はやい|*][時間|じかん]に[起きました|おきました|*起きる]。[牛|うし]がいません！[男|おとこ]は[山|やま]に[行きました|いきました]。' +
+    '[山|やま]の[上|うえ]に[神さま|かみさま|*]がいました。[神さま|かみさま]は[青い|あおい|*]きものをきていました。「あなたの[牛|うし]はここにいますよ。[一度|いちど|*]だけ、ねがいを[言って|いって]ください。」' +
+    '[男|おとこ]は「[別に|べつに|*]ほしいものはありません。[牛|うし]を[連れて帰って|つれてかえって|*連れて帰る]もいいですか」と[言いました|いいました]。[神さま|かみさま]はわらって、[色々な|いろいろな|*]たからものと[牛|うし]をくれました。そして、「[今度|こんど|*]はおくさんもつれてきてください」と[言いました|いいました]。[男|おとこ]と[神さま|かみさま]は[山|やま]で[別れました|わかれました|*別れる]。' +
+    'そのとき、おくさんが[男|おとこ]を[起こしました|おこしました|*起こす]。「もう[朝|あさ]ですよ！」ゆめだったんです。' +
+    'でも、[外|そと]に[出る|でる]と、[牛|うし]のとなりに[赤|あか|*]と[青|あお|*]のはこがありました。[男|おとこ]はたからものを[自分|じぶん]のために[使わないで|つかわないで|*使う]、[町|まち]の[人|ひと]たちにあげました。' +
+    'これは[私|わたし]の[好きな|すきな][昔話|むかしばなし|*]です。[大昔|おおむかし|*]の[話|はなし]ですが、[昔|むかし|*]から[子ども|こども]たちに[人気|にんき]があります。',
+  tr:'Once upon a time, in a small town near a mountain, there lived an honest man. Every morning he got up early and worked in the fields all day. The man kept a red cow. It was a cow of an unusual color. Its milk was very good. The man loved the cow, so he did not eat beef. One day the man got up at an earlier time than usual. The cow was gone! The man went to the mountain. At the top of the mountain there was a god. The god was wearing a blue kimono. "Your cow is here. Tell me one wish, just once." The man said, "There is nothing in particular I want. May I take my cow back home?" The god laughed and gave him all kinds of treasures along with the cow. Then the god said, "Next time, bring your wife too." The man and the god parted on the mountain. Just then, his wife woke the man up. "It is already morning!" It had been a dream. But when he went outside, next to the cow there were a red box and a blue box. The man did not use the treasures for himself; he gave them to the people of the town. This is an old tale I like. It is a story from ancient times, but it has been popular with children since long ago.'},
+
+ {lesson:13, t:'海の町', en:'A town by the sea',
+  s:'きのう、[私|わたし]は[海|うみ|*]の[近く|ちかく]の[町|まち]に[旅行|りょこう]しました。ひこうきは[昼|ひる|*]に[空港|くうこう|*]に[着きました|つきました|*着く]。' +
+    'でも、ひこうきの[中|なか]で[気分が悪く|きぶんがわるく|*気分が悪い]なりました。[体|からだ|*]がおもくて、とても[不安な|ふあんな|*][気持ち|きもち]でした。[朝ご飯|あさごはん|*]を[食べすぎた|たべすぎた]からだと[思います|おもいます]。ホテルで[少し|すこし][休んで|やすんで]、[元気|げんき]になりました。' +
+    '[昼ご飯|ひるごはん|*]は[海|うみ]の[近く|ちかく]のレストランで[食べました|たべました]。[特に|とくに|*][鳥|とり|*]の[料理|りょうり|*]がおいしかったです。[肉|にく|*]もさかなもおいしいし、[安い|やすい|*]し、さいこうでした。[ご飯|ごはん|*]を[三|さん]ばいも[食べました|たべました]。' +
+    '[午後|ごご]は[着物|きもの|*]を[着て|きて|*着る]、[町|まち]を[見|み]に[行きました|いきました]。[同じ|おなじ|*][着物|きもの]を[着た|きた][人|ひと]が[三人|さんにん]いて、みんなでわらいました。[町|まち]には[古い|ふるい][物|もの|*]がたくさんあります。' +
+    'でも、[夜|よる]は[天気|てんき]が[悪く|わるく|*悪い]なりました。[雨|あめ]で、[電車|でんしゃ]が[一時間|いちじかん]も[来ませんでした|きませんでした]。[最悪|さいあく|*]でした！' +
+    'あしたは[無理な|むりな|*][計画|けいかく]はやめて、ホテルでゆっくりします。',
+  tr:'Yesterday I traveled to a town near the sea. The plane arrived at the airport at noon. But on the plane I started to feel sick. My body felt heavy, and I felt very anxious. I think it was because I ate too much breakfast. I rested a little at the hotel and felt better. I ate lunch at a restaurant near the sea. The chicken dishes were especially good. The meat and the fish were both delicious, and it was cheap, so it was the best. I even ate three bowls of rice. In the afternoon I put on a kimono and went to see the town. There were three people wearing the same kimono, and we all laughed. The town has lots of old things. But at night the weather turned bad. Because of the rain, the train did not come for a whole hour. It was the worst! Tomorrow I will give up on impossible plans and relax at the hotel.'},
+
+ {lesson:14, t:'留学の一年', en:'My year abroad',
+  s:'[去年|きょねん|*]、[私|わたし]はアメリカに[留学しました|りゅうがくしました|*留学する]。[今|いま]は[若者|わかもの|*]がたくさん[留学|りゅうがく]する[時代|じだい|*]です。' +
+    'アメリカで[留学生|りゅうがくせい|*]の[友だち|ともだち]がたくさんできました。[彼|かれ|*]は[日本人|にほんじん]で、[彼女|かのじょ|*]は[中国|ちゅうごく]から[来ました|きました]。[二人|ふたり]とも[音楽|おんがく|*]が[大好き|だいすき]で、いっしょにバンドをしていました。とても[楽しい|たのしい|*][毎日|まいにち]でした。' +
+    'ある[日|ひ]、[彼|かれ]は[急に|きゅうに|*][病気|びょうき]になりました。[私|わたし]たちは[急いで|いそいで|*急ぐ]タクシーに[乗って|のって|*乗る]、[病院|びょういん]に[行きました|いきました]。[医者|いしゃ|*]はとても[親切な|しんせつな|*][人|ひと]でした。' +
+    '[彼|かれ]の[両親|りょうしん|*]は[日本|にほん]にいます。[私|わたし]は[彼|かれ]の[家|いえ]に[電話|でんわ]をしましたが、[留守|るす|*]でした。[夜|よる]、[彼|かれ]の[父親|ちちおや|*]から[電話|でんわ]がありました。' +
+    '[彼女|かのじょ]は[大学|だいがく]の[近く|ちかく]の[店|みせ|*]で、くだものを[買って|かって]きました。[私|わたし]はりんごを[切って|きって|*切る]、[彼|かれ]にあげました。' +
+    '[元気|げんき]になってから、[彼|かれ]は「[本当に|ほんとうに|*]ありがとう」と[言いました|いいました]。[本当に|ほんとうに][楽しい|たのしい][一年|いちねん]でした。',
+  tr:'Last year I studied abroad in America. These days are an era when lots of young people study abroad. In America I made lots of friends who were international students. He was Japanese, and she came from China. They both loved music, and we were in a band together. Every day was a lot of fun. One day he suddenly got sick. We hurried, got in a taxi, and went to the hospital. The doctor was a very kind person. His parents are in Japan. I called his home, but no one was there. At night his father called. She bought some fruit at a shop near the university. I cut an apple and gave it to him. After he got better, he said, "Thank you, really." It was a really fun year.'},
+
+ {lesson:15, t:'夏休みの旅行', en:'A summer vacation trip',
+  s:'[夏休み|なつやすみ|*]に、[友だち|ともだち]と[車|くるま]を[借りて|かりて|*借りる]、[古い|ふるい][町|まち]に[行きました|いきました]。[私|わたし]が[運転しました|うんてんしました|*運転する]。[夏|なつ|*]の[道|みち]はとてもこんでいました。' +
+    'ガソリンが[足りない|たりない|*足りる]かもしれないので、[町|まち]に[入る|はいる][前|まえ]にガソリンスタンドに[行きました|いきました]。' +
+    '[町|まち]には[有名な|ゆうめいな][お寺|おてら|*]があります。[地図|ちず|*]を[見ました|みました]が、[お寺|おてら]の[場所|ばしょ|*]がわかりませんでした。[町|まち]の[人|ひと]に[聞く|きく]と、「この[道|みち]を[通って|とおって|*通る]、[大きい|おおきい][建物|たてもの|*]の[前|まえ]を[右|みぎ]ですよ」と[言いました|いいました]。' +
+    '[お寺|おてら]はとても[広い|ひろい|*]です。いけには[大きい|おおきい][魚|さかな|*]がたくさんいました。かんばんに「いけに[足|あし|*]を[入れないで|いれないで]ください」と[書いて|かいて]ありました。[友だち|ともだち]は[日本語|にほんご]の[意味|いみ|*]がわからなかったので、[私|わたし]が[説明|せつめい]しました。' +
+    'おぼうさんは「この[魚|さかな]は[百年|ひゃくねん]も[生きて|いきて]いるんです。[死ぬ|しぬ|*]まで、ずっとここにいます」と[言いました|いいました]。そして、「いけの[近く|ちかく]はすべるので、[注意して|ちゅういして|*注意する]ください」と[言いました|いいました]。' +
+    '[帰る|かえる][前|まえ]に、[雨|あめ]がふってきました。[私|わたし]たちは[地下|ちか|*]のちゅうしゃじょうまで[走りました|はしりました|*走る]。',
+  tr:'Over summer vacation, my friend and I borrowed a car and went to an old town. I drove. The summer roads were very crowded. We might not have had enough gas, so before entering the town we went to a gas station. The town has a famous temple. We looked at the map but could not figure out where the temple was. When we asked someone in town, they said, "Go along this road, and turn right in front of the big building." The temple is very spacious. In the pond there were lots of big fish. A sign said, "Please do not put your feet in the pond." My friend did not understand what the Japanese meant, so I explained it. The monk said, "This fish has been alive for a hundred years. It will stay here until it dies." Then he said, "It is slippery near the pond, so please be careful." Before we went home, it started to rain. We ran to the underground parking lot.'},
+
+ {lesson:16, t:'週末の教室', en:'The weekend classroom',
+  s:'[私|わたし]は[週末|しゅうまつ|*]に[子供|こども|*]たちに[英語|えいご]を[教えて|おしえて|*教える]います。[教室|きょうしつ|*]は[本屋|ほんや|*]の[二|に]かいにあります。' +
+    '[教室|きょうしつ]は[土曜日|どようび]の[夕方|ゆうがた|*][四時|よじ]に[始まります|はじまります|*始まる]。[子供|こども]たちが[来る|くる][前|まえ]に、[部屋|へや|*]のまどを[開けて|あけて|*開ける]、[安全|あんぜん|*]かどうかチェックします。' +
+    'まず、みんなで[歌|うた]を[歌って|うたって]から、[勉強|べんきょう]を[始めます|はじめます|*始める]。[子供|こども]たちは[世界|せかい|*]の[国|くに]について[考える|かんがえる|*]のが[好き|すき]です。[世界|せかい]の[国|くに]の[名前|なまえ]を[全部|ぜんぶ|*][言える|いえる][子供|こども]もいます！' +
+    '[英語|えいご][以外|いがい|*]に、[日本|にほん]の[歌|うた]も[教えます|おしえます]。オンラインのクラスには、[全国|ぜんこく|*]から[子供|こども]たちが[来ます|きます]。' +
+    '[教室|きょうしつ]にはうさぎがいて、[子供|こども]たちが[世話|せわ|*]をしてくれます。[小さい|ちいさい][子|こ]がないている[時|とき]、[私|わたし]はいつもその[子|こ]の[味方|みかた|*]です。[勉強|べんきょう]の[後|あと]で、みんなで[外|そと]で[運動|うんどう|*]をします。' +
+    '[帰り|かえり]の[時間|じかん]には、[お母さん|おかあさん]たちが[車|くるま]でむかえに[来ます|きます]。[雨|あめ]の[日|ひ]は、「[運転|うんてん|*]に[気|き]をつけてくださいね」と[言います|いいます]。',
+  tr:'On weekends I teach English to children. The classroom is on the second floor of a bookstore. Class starts at four in the evening on Saturdays. Before the children come, I open the windows in the room and check that it is safe. First we all sing a song, and then we begin studying. The children like thinking about the countries of the world. Some children can say the names of all the countries in the world! Besides English, I teach Japanese songs too. Children from all over the country come to the online class. There is a rabbit in the classroom, and the children take care of it for me. When a small child is crying, I am always on that child\'s side. After studying, we all exercise outside. At going-home time, the mothers come to pick them up by car. On rainy days I tell them, "Please be careful driving."'},
+
+ {lesson:17, t:'小野さんの生活', en:"Ms. Ono's life",
+  s:'[小野さん|おのさん|*]は[二十五歳|にじゅうごさい|*]です。[去年|きょねん][結婚しました|けっこんしました|*結婚する]。[ご主人|ごしゅじん|*]はカメラマンで、[主に|おもに|*][建物|たてもの]の[写真|しゃしん|*]をとっています。' +
+    '[小野さん|おのさん]は[大学院|だいがくいん]の[学生|がくせい]です。[小野さん|おのさん]の[分野|ぶんや|*]は[古代|こだい]の[文字|もじ|*]です。[古い|ふるい][本|ほん]の[文字|もじ]をノートに[写したり|うつしたり|*写す]、[古い|ふるい][手紙|てがみ]を[集めたり|あつめたり|*集める]しています。[漢字|かんじ|*]も[大好き|だいすき]で、[毎週|まいしゅう]しょどうを[習って|ならって|*習う]います。' +
+    '[先週|せんしゅう]、[小野さん|おのさん]は[大学|だいがく]で[自分|じぶん]の[活動|かつどう|*]について[発表しました|はっぴょうしました|*発表する]。[結果|けっか|*]はとてもよかったそうです。' +
+    '[結婚|けっこん]してから、[生活|せいかつ|*]がかわったそうです。[毎朝|まいあさ]、[ご主人|ごしゅじん]といっしょにこうえんを[歩く|あるく|*]そうです。「[一人|ひとり]で[歩く|あるく]より、[二人|ふたり]の[方|ほう]が[楽しい|たのしい]です」と[言って|いって]いました。',
+  tr:'Ms. Ono is twenty-five. She got married last year. Her husband is a photographer and mainly takes pictures of buildings. Ms. Ono is a graduate student. Her field is ancient writing. She copies the letters from old books into a notebook and collects old letters. She loves kanji too, and every week she learns calligraphy. Last week Ms. Ono gave a presentation at the university about her own activities. She says the result was very good. She says her life changed after she got married. Every morning she walks in the park with her husband. She said, "Walking as two is more fun than walking alone."'},
+
+ {lesson:18, t:'たいへんな一日', en:'A tough day',
+  s:'[私|わたし]の[留学|りゅうがく]の[目的|もくてき|*]は[日本語|にほんご]の[勉強|べんきょう]です。でも、[今日|きょう]は[大変な|たいへんな][一日|いちにち]でした。' +
+    '[朝|あさ]、[試験|しけん|*]がありました。[試験|しけん]が[終わって|おわって|*終わる]から、[友だち|ともだち]のひっこしをてつだいました。おもいはこを[運んだり|はこんだり]、つくえを[動かしたり|うごかしたり]しました。[力仕事|ちからしごと|*]はたいへんでしたが、いい[経験|けいけん|*]になりました。' +
+    '[友だち|ともだち]の[洋服|ようふく|*]がよごれてしまったので、[私|わたし]の[服|ふく|*]を[貸して|かして|*貸す]あげました。' +
+    '[夜|よる]、[宿題|しゅくだい|*]をしながら、ねてしまいました。[目|め|*]がさめると、もう[朝|あさ]でした！[授業|じゅぎょう|*]まで、あと[十分|じゅっぷん]しかありません。' +
+    '[留学|りゅうがく]の[目的|もくてき]は[勉強|べんきょう]なのに……。',
+  tr:"The purpose of my study abroad is to study Japanese. But today was a tough day. In the morning I had an exam. After the exam was over, I helped a friend move. I did things like carry heavy boxes and move desks. The physical labor was hard, but it was a good experience. My friend's clothes got dirty, so I lent them some of my clothes. At night I fell asleep while doing my homework. When I opened my eyes, it was already morning! There are only ten minutes left until class. And the purpose of my study abroad is studying..."},
+
+ {lesson:19, t:'先生への手紙', en:'A letter to my teacher',
+  s:'[山下先生|やましたせんせい]、お[元気|げんき]でいらっしゃいますか。' +
+    '[日本|にほん]は[今|いま]、[春|はる|*]です。[花|はな|*]がとてもきれいです。[私|わたし]は[秋|あき|*]に[日本|にほん]に[来ました|きました]。[秋|あき]の[山|やま]もきれいでしたし、[冬|ふゆ|*]の[雪|ゆき]もすばらしかったです。[冬休み|ふゆやすみ|*]にはホストファミリーとスキーに[行きました|いきました]。' +
+    'ホストファミリーには[兄弟|きょうだい|*]が[三人|さんにん]います。[お兄さん|おにいさん|*]は[大学院|だいがくいん]で[工学|こうがく|*]の[研究|けんきゅう|*]をしています。[お姉さん|おねえさん|*]はこの[春|はる]、[大学|だいがく]を[卒業しました|そつぎょうしました|*卒業する]。' +
+    '[私|わたし]にも[兄|あに|*]と[姉|あね|*]がいます。[兄|あに]は[先生|せんせい]の[授業|じゅぎょう]が[大好き|だいすき]だったと[言って|いって]いました。' +
+    '[日本|にほん]の[大学|だいがく]は[宿題|しゅくだい]が[多い|おおい|*]ですが、[毎日|まいにち][楽しい|たのしい]です。' +
+    '[一つ|ひとつ][質問|しつもん|*]があります。[先生|せんせい]は[夏|なつ]に[日本|にほん]にいらっしゃいますか。お[会い|あい]できたらうれしいです。',
+  tr:'Dear Professor Yamashita, are you well? In Japan it is spring now. The flowers are very beautiful. I came to Japan in the autumn. The mountains in autumn were beautiful, and the snow in winter was wonderful too. Over winter vacation I went skiing with my host family. My host family has three siblings. The older brother is doing engineering research at graduate school. The older sister graduated from university this spring. I have an older brother and an older sister too. My older brother said he loved your classes. Japanese universities give a lot of homework, but every day is fun. I have one question. Will you be coming to Japan in the summer? I would be happy if I could see you.'},
+
+ {lesson:20, t:'ねこの皿', en:"The cat's dish",
+  s:'[昔|むかし]、[古い|ふるい][物|もの]を[売ったり|うったり][買ったり|かったり]する[男|おとこ]がいました。ある[日|ひ]、[男|おとこ]は[小さい|ちいさい][茶店|ちゃみせ|*]の[前|まえ]で[止まりました|とまりました|*止まる]。[男|おとこ]が[お茶|おちゃ|*]を[飲んで|のんで]いると、ねこが[一枚|いちまい|*]の[皿|さら|*]でミルクを[飲んで|のんで]いました。' +
+    '[男|おとこ]はその[皿|さら]を[見て|みて]、びっくりしました。とても[高い|たかい][皿|さら]だったからです。[男|おとこ]は[心|こころ|*]の[中|なか]で「この[皿|さら]を[安く|やすく][買おう|かおう]」と[思いました|おもいました]。' +
+    '「かわいいねこですね。このねこを[三両|さんりょう|*]で[売って|うって]いただけませんか。」[茶店|ちゃみせ]の[主人|しゅじん]は「どうぞ」と[言いました|いいました]。[男|おとこ]は[三両|さんりょう]を[払いました|はらいました|*払う]。' +
+    'それから、[男|おとこ]は[大きい|おおきい][声|こえ|*]で[言いました|いいました]。「ねこは[同じ|おなじ][皿|さら]じゃないと[食べない|たべない]でしょう。この[皿|さら]ももらって[行きます|いきます]よ。」' +
+    '[主人|しゅじん]は[笑って|わらって|*笑う]、「その[皿|さら]は[絶対に|ぜったいに|*]だめです。[三百両|さんびゃくりょう]の[皿|さら]ですから」と[言いました|いいました]。' +
+    '「では、どうしてねこにその[皿|さら]を[使う|つかう]んですか。」「この[皿|さら]を[使う|つかう]と、ときどきねこが[三両|さんりょう]で[売れる|うれる]んですよ。」' +
+    '[男|おとこ]はあたまが[痛く|いたく|*痛い]なりました。[主人|しゅじん]は[今|いま]もこのしょうばいを[続けて|つづけて|*続ける]いるそうです。',
+  tr:'Long ago there was a man who bought and sold old things. One day the man stopped in front of a small teahouse. While he was drinking tea, a cat was drinking milk from a plate. The man looked at the plate and was startled, because it was a very valuable plate. In his heart he thought, "I will buy this plate cheap." "What a cute cat. Would you sell me this cat for three ryo?" The teahouse owner said, "Go ahead." The man paid three ryo. Then the man said in a loud voice, "A cat won\'t eat unless it has the same dish. I\'ll take this plate too." The owner laughed and said, "That plate? Absolutely not. It\'s a three-hundred-ryo plate." "Then why do you use that plate for a cat?" "When I use this plate, sometimes the cat sells for three ryo." The man got a headache. They say the owner is still running this business today.'},
+
+ {lesson:21, t:'台風の日', en:'The day of the typhoon',
+  s:'きのう、[私|わたし]は[初めて|はじめて|*][台風|たいふう|*]を[経験しました|けいけんしました]。[初めは|はじめは|*]、だいじょうぶだと[思って|おもって]いました。でも、[風|かぜ]がとても[強く|つよく]なって、[電車|でんしゃ]が[止まって|とまって]しまいました。' +
+    '[父|ちち]は[会社|かいしゃ]に[行く|いく][電車|でんしゃ]に[乗り遅れました|のりおくれました|*乗り遅れる]。[大学|だいがく]にいる[弟|おとうと|*]も[帰り|かえり]が[遅れました|おくれました|*遅れる]。[母|はは]はとても[心配な|しんぱいな|*][様子|ようす]でした。[弟|おとうと]は[夜|よる][遅く|おそく|*遅い][帰って|かえって]きました。' +
+    '[家|いえ]の[前|まえ]の[木|き]がたおれて、[車|くるま]が[二台|にだい|*]こわされました。[木|き]はとても[重い|おもい|*]ので、[家族|かぞく]だけでは[動かせません|うごかせません]でした。となりの[若い|わかい|*][人|ひと]たちがてつだってくれました。' +
+    '[妹|いもうと|*]は[一日中|いちにちじゅう][犬|いぬ|*]をだいていました。[犬|いぬ]は[風|かぜ]の[音|おと]がこわかったようです。[友だち|ともだち]も[心配|しんぱい]して、メールを[送って|おくって|*送る]くれました。' +
+    '[台風|たいふう]の[後|あと]の[空|そら]は、[信じられない|しんじられない|*信じる]ほどきれいでした。[家族|かぞく]みんなが[無事|ぶじ]で、とても[幸せな|しあわせな|*][気持ち|きもち]になりました。',
+  tr:'Yesterday I experienced a typhoon for the first time. At first I thought it would be fine. But the wind got very strong, and the trains stopped. My father missed his train to the office. My younger brother, who was at the university, was late getting home too. My mother looked very worried. My brother came home late at night. The tree in front of our house fell, and two cars were wrecked. The tree was so heavy that our family alone could not move it. The young people next door helped us. My younger sister held the dog all day. The dog seemed scared of the sound of the wind. My friends were worried too and sent me messages. The sky after the typhoon was unbelievably beautiful. Everyone in my family was safe, and I felt very happy.'},
+
+ {lesson:22, t:'黒木さんと東京駅', en:'Mr. Kuroki and Tokyo Station',
+  s:'[黒木さん|くろきさん|*]は[会社員|かいしゃいん]です。[毎日|まいにち][残業|ざんぎょう|*]がありますが、[夜|よる]は[小説|しょうせつ|*]を[書いて|かいて]います。' +
+    'ある[日|ひ]、[黒木さん|くろきさん]は[東京駅|とうきょうえき|*]で[友だち|ともだち]を[待って|まって|*待つ]いました。でも、[友だち|ともだち]は[来ませんでした|きませんでした]。[急な|きゅうな][用事|ようじ|*]ができたのです。[友だち|ともだち]は「やくそくを[守れなくて|まもれなくて|*守る]、ごめんなさい」というメッセージを[残して|のこして|*残す]いました。' +
+    '[黒木さん|くろきさん]は[一人|ひとり]で[駅|えき|*]の[中|なか]を[歩きました|あるきました]。[東京駅|とうきょうえき]はとても[広い|ひろい]です。[黒木さん|くろきさん]も[昔|むかし]、[一回|いっかい|*]まよったことがあります。' +
+    '[黒い|くろい|*]かばんを[持った|もった][外国人|がいこくじん]の[女の人|おんなのひと]が、[黒木さん|くろきさん]に[道|みち]を[聞きました|ききました]。[黒木さん|くろきさん]は[行き方|いきかた]をゆっくり[説明して|せつめいして|*説明する]、[出口|でぐち]まで[案内しました|あんないしました|*案内する]。' +
+    '[女の人|おんなのひと]はおれいに、[小さい|ちいさい][お守り|おまもり|*]をくれました。「これは[日本|にほん]で[一番|いちばん|*][有名な|ゆうめいな][神社|じんじゃ]のお[守り|まもり]です。[今日|きょう]、[買いました|かいました]。」' +
+    '[黒木さん|くろきさん]はこの[日|ひ]のことを[忘れない|わすれない|*忘れる]でしょう。[次|つぎ]の[小説|しょうせつ]に[書く|かく]つもりです。',
+  tr:'Mr. Kuroki is an office worker. He has overtime work every day, but at night he writes novels. One day Mr. Kuroki was waiting for a friend at Tokyo Station. But his friend did not come. Something urgent had come up. His friend had left a message: "Sorry I couldn\'t keep our promise." Mr. Kuroki walked around inside the station by himself. Tokyo Station is very big. Mr. Kuroki got lost there once himself, long ago. A foreign woman holding a black bag asked Mr. Kuroki for directions. He slowly explained how to get there and guided her to the exit. As thanks, the woman gave him a small charm. "This is a charm from the most famous shrine in Japan. I bought it today." Mr. Kuroki will probably never forget that day. He plans to write about it in his next novel.'},
+
+ {lesson:23, t:'顔文字の調査', en:'A survey of emoticons',
+  s:'[私|わたし]はメールでよく[顔文字|かおもじ|*]を[使います|つかいます]。[顔文字|かおもじ]を[使う|つかう]と、[自分|じぶん]の[感情|かんじょう|*]が[相手|あいて|*]につたわりやすいからです。' +
+    '[先週|せんしゅう]、[授業|じゅぎょう]で[顔文字|かおもじ]の[調査|ちょうさ|*]をしました。[日本|にほん]とアメリカの[顔文字|かおもじ]を[比べて|くらべて|*比べる]みました。' +
+    'アメリカの[顔文字|かおもじ]は「:-)」のように[横|よこ|*]になっています。[日本|にほん]の[顔文字|かおもじ]は「(^_^)」のように、まっすぐです。[一番|いちばん][大きい|おおきい][違い|ちがい|*]は[目|め]です。[日本|にほん]の[顔文字|かおもじ]は[目|め]で[表情|ひょうじょう|*]を[表します|あらわします]。[悲しい|かなしい|*]ときは「(T_T)」、[怒って|おこって|*怒る]いるときは「(-_-#)」です。' +
+    '[友だち|ともだち]にも[聞いて|きいて]、[調べて|しらべて|*調べる]みました。「[顔文字|かおもじ]は[使いません|つかいません]。[変な|へんな|*][顔|かお|*]に[見える|みえる]から」と[答えた|こたえた|*答える][人|ひと]もいました。[答え|こたえ|*]は[人|ひと]によって[違います|ちがいます|*違う]。' +
+    '[友だち|ともだち]が[悲しい|かなしい]ときは、[同情する|どうじょうする|*][気持ち|きもち]を[顔文字|かおもじ]で[送ります|おくります]。でも、[間違えて|まちがえて|*間違える]、[悲しい|かなしい][話|はなし]に[笑って|わらって]いる[顔文字|かおもじ]を[送って|おくって]しまうと、[相手|あいて]は[怒る|おこる]かもしれません。' +
+    '[最近|さいきん]は、[果物|くだもの|*]や[動物|どうぶつ]のえもじも[人気|にんき]があります。[私|わたし]は[友だち|ともだち]から[来た|きた]かわいいえもじに[感動した|かんどうした|*感動する]ことがあります。',
+  tr:'I often use emoticons in messages. That is because when you use emoticons, your feelings come across to the other person more easily. Last week in class we did a survey of emoticons. We compared Japanese and American emoticons. American emoticons are sideways, like ":-)". Japanese emoticons are upright, like "(^_^)". The biggest difference is the eyes. Japanese emoticons show expressions with the eyes. When you are sad it is "(T_T)", and when you are angry it is "(-_-#)". I also asked my friends and looked into it. Some people answered, "I don\'t use emoticons, because they look like strange faces." The answer is different for each person. When a friend is sad, I send my sympathy with an emoticon. But if you make a mistake and send a laughing emoticon to a sad story, the other person might get angry. Recently, fruit and animal emoji are popular too. I have been moved by a cute emoji from a friend.'}
 ];
 
-  const storyBase = {'乗って':'乗る','乗りました':'乗る','急いで':'急ぐ','親切':'親切な','大切':'大切な','楽':'楽しい','着きました':'着く','着ました':'着る','昼':'昼','空':'空'};
-
-  return {lessons, other, otherKun, why, highlighted, sentences, stories, storyBase};
+  return {lessons, other, otherKun, why, highlighted, sentences, stories};
 })();

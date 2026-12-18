@@ -21,7 +21,7 @@ Pick any range of lessons, then choose a mode:
 | **Sound cloze** | Hear a word, find the missing kanji. |
 | **Build a word** | Drag kanji into slots to spell a word from its reading. |
 | **Type the reading** | Type it in hiragana; tap any kanji for furigana. |
-| **Story time** | A short story with numbered kanji; fill in every reading, then check. |
+| **Story time** | One story per lesson that uses every word highlighted in that lesson. Pick the lesson from the row of buttons (one per lesson in your range). ★ words are highlighted; tap any word once for its furigana, again for a bubble with its meaning that fades after a couple of seconds. 🔊 reads it aloud, あ shows all furigana, EN shows the translation. |
 | **Write the readings** | Type a kanji's on'yomi and kun'yomi from memory, with a three-step hint ladder. |
 | **On or kun?** | Drag a kanji's real readings into the right box; leave the impostors. |
 | **Pronunciations** | A passive, spoken slideshow — each kanji's readings with an example word. |
@@ -87,7 +87,7 @@ reading, kun'yomi inside a compound.
 
 The file header documents the optional extras too: `other` (meanings for non-lesson
 kanji), `why` (one line on why those kanji make that word), `highlighted`,
-`sentences`, `stories`, `storyBase`.
+`sentences`, `stories`.
 
 ### Check your work
 
