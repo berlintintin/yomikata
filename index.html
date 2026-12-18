@@ -77,6 +77,12 @@ h2{font-size:18px;font-weight:700;margin:0 0 4px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .btn{padding:12px 18px;border-radius:12px;border:1.5px solid var(--ink);font-weight:700;transition:background .12s}
 .btn.primary{background:var(--ink);color:var(--paper)}
+/* 💥 漢字 Kanji Super-Combo! Words: the wide white button under the lesson range */
+.combo-btn{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 18px;padding:14px 20px;text-align:left;border-radius:14px}
+.combo-btn .combo-mark{font-size:26px;white-space:nowrap;line-height:1}
+.combo-btn .combo-mark .kj{font-weight:700;letter-spacing:.02em}
+.combo-btn .combo-text b{display:block;font-size:18px}
+.combo-btn .combo-text > span{font-weight:500;font-size:14px;opacity:.7}
 .btn.quiet{border-color:var(--line);color:var(--muted);font-weight:500}
 .btn:disabled{opacity:.4;cursor:default}
 .stats{display:flex;gap:18px;color:var(--muted);font-size:14px;margin-top:22px;flex-wrap:wrap}
@@ -377,6 +383,14 @@ header .right{display:flex;align-items:center;gap:10px}
 .dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--ink);cursor:grab}
 .ticks{display:flex;justify-content:space-between;padding:0 4px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .ticks span{min-width:1.6em;text-align:center}
+/* On a phone, 21 lesson numbers don't fit under the slider: shrink them and
+   show every other one (the first and last always stay), keeping the gaps so
+   the numbers still line up with the slider */
+@media (max-width:520px){
+  .ticks{font-size:10.5px;padding:0}
+  .ticks span{min-width:0}
+  .ticks span:nth-child(even):not(:last-child){visibility:hidden}
+}
 .lp-label{font-size:13px;color:var(--muted);margin-right:2px}
 /* Order switch (Random / Lesson order): under the lesson range, and in both slideshow settings panels */
 .orderrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
@@ -464,7 +478,10 @@ header .right{display:flex;align-items:center;gap:10px}
     <div class="ticks" id="ticks"></div>
     <div class="orderrow" id="order-home"></div>
   </div>
+  <!-- The headline slideshow: full width, right under the lesson range it plays from -->
+  <button class="btn primary combo-btn" id="btn-words"><span class="combo-mark">💥 <span class="kj">漢字</span></span><span class="combo-text"><b>Kanji Super-Combo! Words</b><span>see it, hear the reading, then the meaning</span></span></button>
   <div class="modes">
+    <button class="mode" id="btn-slides"><span class="ic">🎧</span><span class="d"><b>Pronunciations</b><span>Passive slideshow: each kanji's readings and words, read aloud</span></span><em></em></button>
     <button class="mode" data-mode="words"><span class="ic">📖</span><span class="d"><b>Read words</b><span>Random words from the lesson, pick the full reading</span></span><em></em></button>
     <button class="mode" data-mode="sentences"><span class="ic">📝</span><span class="d"><b>Read sentences</b><span>Keep reading through a sentence; one compound is the stop</span></span><em></em></button>
     <button class="mode" data-mode="cloze"><span class="ic">👂</span><span class="d"><b>Sound cloze</b><span>Hear a random word, find the missing kanji</span></span><em></em></button>
@@ -474,8 +491,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="mode" data-mode="fill"><span class="ic">✍️</span><span class="d"><b>Write the readings</b><span>See a kanji, type its on'yomi and kun'yomi from memory</span></span><em></em></button>
     <button class="mode" data-mode="sort"><span class="ic">🗂</span><span class="d"><b>On or kun?</b><span>Drag a kanji's real readings into the right box; leave the impostors</span></span><em></em></button>
   </div>
-  <div class="row"><button class="btn quiet" id="btn-review">Review misses</button><button class="btn quiet" id="btn-slides">🎧 Pronunciations — passive slideshow</button></div>
-  <div class="row" style="margin-top:10px"><button class="btn primary" id="btn-words">💥 Kanji Super-Combo! Words — see it, hear the reading, then the meaning</button></div>
+  <div class="row"><button class="btn quiet" id="btn-review">Review misses</button></div>
   <div class="stats" id="stats"></div>
   <h2 style="margin-top:30px">Look up a kanji</h2>
   <p class="lede">Every reading and every word it appears in, plus a focused drill.</p>
@@ -580,7 +596,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="btn quiet" id="sum-home">Home</button>
   </div>
 </section>
-<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.32a</span></div>
+<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.33a</span></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1172,13 +1188,13 @@ function renderHome(){
   renderLessons();
   renderOrderSwitches();
   const empties = {sentences: !SENT.length, story: !STOR.length};
-  document.querySelectorAll('#s-home .mode').forEach(b => {
+  document.querySelectorAll('#s-home .mode[data-mode]').forEach(b => {
     const off = !!empties[b.dataset.mode];
     b.disabled = off;
     b.querySelector('em').textContent = off ? 'none for these lessons yet' : '';
   });
 }
-document.querySelectorAll('#s-home .mode').forEach(b => b.onclick = () => { if (!b.disabled) startEndless(b.dataset.mode); });
+document.querySelectorAll('#s-home .mode[data-mode]').forEach(b => b.onclick = () => { if (!b.disabled) startEndless(b.dataset.mode); });
 
 /* ================= LESSON RANGE =================
    A two-thumb slider. The thumbs move over positions in ALL_LESSONS (0, 1, 2 …),
