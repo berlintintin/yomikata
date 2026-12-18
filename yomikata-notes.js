@@ -1,7 +1,7 @@
 /* =======================================================================
    yomikata-notes.js — "why it's this kanji" mini-lessons and example
    sentences for Yomikata's Pronunciations slideshow and kanji lookup page
-   (Genki lessons 3–19, one entry per kanji). Optional: if this file is
+   (Genki lessons 3–23, one entry per kanji). Optional: if this file is
    missing, the game simply runs without the extras.
    Keyed by the kanji itself.
      explain: English, with Japanese inside 「」 — 「かな」 or 「漢字|かな」
@@ -965,5 +965,192 @@ Object.assign(window.YOMIKATA_NOTES, {
     ja: "[次|つぎ|*]の[駅|えき]で[降|お]ります。", en: "I get off at the next station." },
   "何": {
     explain: "On the left is the person radical, 「亻|にんべん」. On the right is 「可|か」, which gives the sound. It began as a person carrying a load on their shoulder, then was borrowed for the question word. What. It only has kun'yomi: 「なに」, what, as in 「何か|なにか」, something, and 「なん」 before counters and some sounds: 「何時|なんじ」, what time, 「何人|なんにん」, how many people. To recap: a person with a question, meaning what.",
-    ja: "[何|なに|*]を[食|た]べますか。", en: "What will you eat?" }
+    ja: "[何|なに|*]を[食|た]べますか。", en: "What will you eat?" },
+  /* ---------------- Lesson 20 ---------------- */
+  "皿": {
+    explain: "A picture of a dish on a stand, seen from the side: a wide bowl with lines for its pattern and a flat base. Plate, dish. It only has kun'yomi. 「皿|さら」 is a plate. In compounds it softens to 「ざら」: 「紙皿|かみざら」, a paper plate, and 「灰皿|はいざら」, an ashtray. As a part, it sits at the bottom of kanji about vessels, like 「盆|ぼん」, a tray. Your reading this lesson is 「猫の皿|ねこのさら」, a cat's plate, a classic comic story. To recap: a dish on a stand, meaning plate.",
+    ja: "[皿|さら|*]を[洗|あら]います。", en: "I wash the dishes." },
+  "声": {
+    explain: "This is simplified from an older kanji that showed a stone chime hanging from a frame, and an ear listening to it. The sound something gives out: a voice. The kun'yomi 「こえ」 is voice: 「大きい声|おおきいこえ」, a loud voice. The on'yomi 「せい」 is in 「声優|せいゆう」, a voice actor, the people behind every anime character, and 「音声|おんせい」, audio. 「擬声語|ぎせいご」 are imitated-voice words, onomatopoeia, like 「わんわん」 for a dog. To recap: the sound of a chime, meaning voice.",
+    ja: "[彼|かれ]は[声|こえ|*]が[大|おお]きいです。", en: "He has a loud voice." },
+  "茶": {
+    explain: "On top is the grass radical, 「艹|くさかんむり」, the plant marker. Underneath is a person sheltering under a tree. A plant whose leaves are picked and brewed: tea. The on'yomi 「ちゃ」 is in 「お茶|おちゃ」, Japanese green tea, and 「紅茶|こうちゃ」, crimson tea, black tea. 「茶色|ちゃいろ」, tea color, means brown. Another on'yomi, 「さ」, is in 「喫茶店|きっさてん」, a coffee shop. A cultural note: the tea ceremony is 「茶道|さどう」, the way of tea. To recap: a plant you brew, meaning tea.",
+    ja: "お[茶|ちゃ|*]を[飲|の]みませんか。", en: "Would you like some tea?" },
+  "止": {
+    explain: "A picture of a foot, with toes on top, planted on the ground. A foot that stays put: to stop. You've seen this foot in 「歩|ある」, walk, two footprints, and 「正|ただ」, a foot reaching the line. The kun'yomi 「と」 gives 「止まる|とまる」, something stops, like a train, and 「止める|とめる」, you stop it. The on'yomi 「し」 is in 「中止|ちゅうし」, called off midway, cancelled, and 「禁止|きんし」, prohibited. You'll see 「止まれ|とまれ」 painted on Japanese roads: stop. To recap: a planted foot, meaning to stop.",
+    ja: "[電車|でんしゃ]が[止|と|*]まりました。", en: "The train stopped." },
+  "枚": {
+    explain: "On the left is 「木|き」, wood. On the right is 「攵|ぼくづくり」, a hand holding a stick. Long ago it meant a thin wooden slat, split off with a tool. Thin and flat, so it became the counter for flat things: paper, tickets, shirts, plates. Its on'yomi is 「まい」: 「一枚|いちまい」, one sheet, 「二枚|にまい」, two sheets. 「枚数|まいすう」 is the number of sheets. A tip: Japanese counts things by shape, so a pizza, a CD and a T-shirt all take 「枚|まい」. To recap: a thin slat, the counter for flat things.",
+    ja: "[切手|きって]を[一枚|いちまい|*]ください。", en: "One stamp, please." },
+  "両": {
+    explain: "Often explained as a yoke for two oxen, or a balance with two pans: two matching sides. Both. Its on'yomi is 「りょう」. 「両親|りょうしん」 is both parents. 「両手|りょうて」 is both hands, and 「両方|りょうほう」 is both. 「両替|りょうがえ」 is exchanging money. 「両|りょう」 was also a gold coin in the Edo period; your reading's cat plate sells for 「三両|さんりょう」, three ryoo. To recap: two matching sides, meaning both.",
+    ja: "[両親|りょうしん|*]は[東京|とうきょう]に[住|す]んでいます。", en: "My parents live in Tokyo." },
+  "無": {
+    explain: "This kanji first showed a person dancing with ornaments, and its sound was borrowed for the word nothing. At the bottom are four dots, which look like fire but here are just part of the old drawing. Its job: none, without, no. The on'yomi 「む」 is in 「無理|むり」, without reason, impossible, and 「無料|むりょう」, without a fee, free. 「無駄|むだ」 is wasteful. Another on'yomi, 「ぶ」, is in 「無礼|ぶれい」, rude, without courtesy. The kun'yomi 「な」 gives 「無い|ない」, there is none, usually written in kana. To recap: the negative, meaning none.",
+    ja: "それは[無理|むり|*]です。", en: "That's impossible." },
+  "払": {
+    explain: "On the left is the hand radical, 「扌|てへん」: something done with your hand. On the right is a shape meaning to brush away. A hand brushing something off, and from that, handing money over: to pay. The kun'yomi 「はら」 gives 「払う|はらう」, to pay. 「支払い|しはらい」 is a payment. 「払い戻し|はらいもどし」, paying back, is a refund. And after another word it softens to 「ばら」: 「分割払い|ぶんかつばらい」, paying in divided parts, installments. To recap: a hand sweeping something off, meaning to pay.",
+    ja: "カードで[払|はら|*]います。", en: "I'll pay by card." },
+  "心": {
+    explain: "A picture of a heart: the curved stroke is the heart itself, and the three dots are often seen as its chambers, or the beat. Heart and mind, since old Chinese thinking placed thoughts in the heart. As a part, it sits at the bottom of feeling kanji: 「思|おも」, 「意|い」, 「悪|わる」, 「急|いそ」. Standing on the left, it becomes 「忄|りっしんべん」, as in 「情|じょう」, emotion. The kun'yomi 「こころ」 is heart. The on'yomi 「しん」 is in 「心配|しんぱい」, worry, and 「安心|あんしん」, a heart at ease. To recap: a picture of a heart, meaning heart and mind.",
+    ja: "[心|こころ|*]の[優|やさ]しい[人|ひと]です。", en: "She is a kind-hearted person." },
+  "笑": {
+    explain: "On top is the bamboo radical, 「⺮|たけかんむり」, two little bamboo leaves. Underneath is 「夭|よう」, a person bending, with head tilted. A popular hook: bamboo bending and rustling in the wind, like someone doubled over laughing. To laugh, to smile. The kun'yomi 「わら」 gives 「笑う|わらう」, to laugh. 「え」 gives 「笑顔|えがお」, a smiling face. The on'yomi 「しょう」 is in 「爆笑|ばくしょう」, exploding laughter. A note: 「ｗ」 or 「笑」 at the end of a Japanese message means lol. To recap: bamboo bending in the wind, meaning to laugh.",
+    ja: "みんなが[笑|わら|*]いました。", en: "Everyone laughed." },
+  "絶": {
+    explain: "On the left is the thread radical, 「糸|いとへん」. On the right is a kneeling person and a blade. A thread cut clean through: to cut off, to end. From cutting off every other possibility comes absolutely. The on'yomi 「ぜつ」 is in 「絶滅|ぜつめつ」, extinction, and 「絶望|ぜつぼう」, hope cut off, despair. It shrinks to 「ぜっ」 in 「絶対|ぜったい」, absolute, definitely. The kun'yomi 「た」 gives 「絶える|たえる」, to die out. To recap: a cut thread, meaning to discontinue, and absolutely.",
+    ja: "[絶対|ぜったい|*]に[行|い]きます。", en: "I'll definitely go." },
+  "対": {
+    explain: "On the left is 「文|ぶん」, a pattern. On the right is 「寸|すん」, a hand. Two hands facing each other, a matched pair: opposite, versus, and toward. Its on'yomi 「たい」 is in 「反対|はんたい」, opposition, and 「絶対|ぜったい」, absolute, beyond any opposite. In sports scores, 「対|たい」 means versus: 「日本対中国|にほんたいちゅうごく」. Another on'yomi, 「つい」, is in 「一対|いっつい」, a matched pair. To recap: two hands facing each other, meaning opposite.",
+    ja: "[私|わたし]はその[計画|けいかく]に[反対|はんたい|*]です。", en: "I'm against that plan." },
+  "痛": {
+    explain: "On the outside is the sickness radical, 「疒|やまいだれ」, a sickbed tipped on its side. It's the clue for illness: 「病|びょう」, 「症|しょう」, 「疲|つか」. Inside is 「甬|よう」, a passage, which gives the sound. Sickness passing through the body: pain. The kun'yomi 「いた」 gives 「痛い|いたい」, painful, the word for ouch. The on'yomi 「つう」 is in 「頭痛|ずつう」, a headache, and 「腹痛|ふくつう」, a stomachache. To recap: the sickbed radical, meaning pain.",
+    ja: "[頭|あたま]が[痛|いた|*]いです。", en: "I have a headache." },
+  "最": {
+    explain: "On top is 「日|ひ」, the sun. Underneath is 「取|と」, to take, an ear and a hand. A traditional explanation is warriors taking enemies' ears as trophies, the greatest feat. The most, the extreme. Its on'yomi 「さい」 starts lots of superlatives: 「最高|さいこう」, the highest, the best, 「最悪|さいあく」, the worst, 「最新|さいしん」, the newest, 「最近|さいきん」, most near in time, recently, and 「最後|さいご」, the last. The kun'yomi 「もっと」 gives 「最も|もっとも」, most. To recap: the sun over taking, meaning utmost.",
+    ja: "[最近|さいきん|*]、[忙|いそが]しいです。", en: "I've been busy lately." },
+  "続": {
+    explain: "On the left is the thread radical, 「糸|いとへん」, a twist of silk. On the right is 「売|う」, sell, which gave the old sound. Threads tied end to end, going on and on: to continue. The kun'yomi 「つづ」 gives 「続く|つづく」, it continues, and 「続ける|つづける」, you continue it. 「手続き|てつづき」, a hand-continued process, is paperwork, procedure. The on'yomi 「ぞく」 is in 「相続|そうぞく」, inheritance, passing down. A note: 「つづく」 at the end of a TV episode means to be continued. To recap: threads joined end to end, meaning to continue.",
+    ja: "[日本語|にほんご]の[勉強|べんきょう]を[続|つづ|*]けます。", en: "I'll keep studying Japanese." },
+  /* ---------------- Lesson 21 ---------------- */
+  "信": {
+    explain: "On the left is the person radical, 「亻|にんべん」. On the right is 「言|げん」, words. A person standing by their words: trust, to believe. Its on'yomi is 「しん」. 「信じる|しんじる」 is to believe. 「自信|じしん」, believing in yourself, is confidence. 「信号|しんごう」, a trusted sign, is a traffic light. And 「迷信|めいしん」, a lost belief, is a superstition. Your reading this lesson is about 「厄年|やくどし」, unlucky ages, a belief many people still keep. To recap: a person and their words, meaning to trust.",
+    ja: "[私|わたし]はあなたを[信|しん|*]じています。", en: "I believe in you." },
+  "経": {
+    explain: "On the left is the thread radical, 「糸|いとへん」. On the right is a shape for the vertical warp threads on a loom. The long threads that run straight through the cloth: to pass through. Its on'yomi is 「けい」. 「経験|けいけん」 is experience, what you've passed through. 「経済|けいざい」 is the economy. 「神経|しんけい」 are nerves, the threads running through the body, so 「神経質|しんけいしつ」 is oversensitive. To recap: threads running through a loom, meaning to pass through.",
+    ja: "[日本|にほん]に[住|す]んだ[経験|けいけん|*]があります。", en: "I have experience living in Japan." },
+  "台": {
+    explain: "On top is 「厶|む」, often explained as a nose or a hook. At the bottom is 「口|くち」, a mouth, or a platform. A raised platform: a stand. The on'yomi 「だい」 is in 「台所|だいどころ」, the kitchen, the place with the stand. It's also the counter for machines and vehicles: 「二台|にだい」, two cars. Another on'yomi, 「たい」, is in 「台風|たいふう」, typhoon, and 「舞台|ぶたい」, a dance stand, a stage. To recap: a raised platform, meaning stand, and the counter for machines.",
+    ja: "[車|くるま]が[二台|にだい|*]あります。", en: "We have two cars." },
+  "風": {
+    explain: "The outside is 「几|き」, a wind frame or sail. Inside, the old form had a bug, 「虫|むし」: in ancient China, people believed bugs were born from the wind. Wind. The kun'yomi 「かぜ」 is wind. 「風邪|かぜ」, an evil wind, is a cold you catch. The on'yomi 「ふう」 is in 「台風|たいふう」, a typhoon, and 「和風|わふう」, Japanese style, as in the way the wind blows. 「ふ」 is in 「お風呂|おふろ」, the bath. To recap: a sail with a bug inside, meaning wind.",
+    ja: "[今日|きょう]は[風|かぜ|*]が[強|つよ]いです。", en: "The wind is strong today." },
+  "犬": {
+    explain: "A picture of a dog: it's 「大|だい」, big, a figure with arms out, plus a dot for its ear. Look closely at the dot; it's what separates dog from 「太|ふと」, fat, which has the dot below. As a radical on the left, it becomes 「犭|けものへん」, the animal side, in 「猫|ねこ」, cat. The kun'yomi 「いぬ」 is dog. The on'yomi 「けん」 is in 「番犬|ばんけん」, a watchdog, and 「盲導犬|もうどうけん」, a guide dog. A note: Shibuya's statue of Hachiko is Japan's most famous 「忠犬|ちゅうけん」, loyal dog. To recap: big with an ear, meaning dog.",
+    ja: "[犬|いぬ|*]を[飼|か]っています。", en: "I have a dog." },
+  "重": {
+    explain: "Often explained as a person carrying a heavy sack on their back, standing on 「土|つち」, the ground. Heavy, and from stacking up weight, to pile up. The kun'yomi 「おも」 gives 「重い|おもい」, heavy, and serious, like a serious illness. 「かさ」 gives 「重ねる|かさねる」, to pile up. The on'yomi 「じゅう」 is in 「体重|たいじゅう」, body weight. 「ちょう」 is in 「貴重品|きちょうひん」, valuables. You've met it inside 「動|うご」, move, heavy plus strength. To recap: a heavy load, meaning heavy, and to pile up.",
+    ja: "この[荷物|にもつ]は[重|おも|*]いです。", en: "This luggage is heavy." },
+  "初": {
+    explain: "On the left is the clothing radical, 「衤|ころもへん」. On the right is 「刀|かたな」, a knife. The first step in making clothes: cutting the cloth. First, beginning. The kun'yomi 「はじ」 gives 「初めて|はじめて」, for the first time, and 「初めは|はじめは」, at first. 「はつ」 means first-of-its-kind: 「初雪|はつゆき」, the first snow, and 「初恋|はつこい」, first love. The on'yomi 「しょ」 is in 「最初|さいしょ」, the very first. To recap: the first cut of cloth, meaning first.",
+    ja: "[日本|にほん]は[初|はじ|*]めてです。", en: "It's my first time in Japan." },
+  "若": {
+    explain: "On top is the grass radical, 「艹|くさかんむり」. Underneath is 「右|みぎ」, a right hand. One explanation: a hand picking young, tender shoots of a plant. Young, fresh. The kun'yomi 「わか」 gives 「若い|わかい」, young. 「若者|わかもの」 are young people. 「若々しい|わかわかしい」, young doubled, means youthful. A note: in this lesson's reading, unlucky ages called 「厄年|やくどし」 fall at certain ages, and people visit shrines to protect themselves. To recap: picking fresh shoots, meaning young.",
+    ja: "[父|ちち]は[若|わか|*]く[見|み]えます。", en: "My father looks young." },
+  "送": {
+    explain: "It rides on the road radical, 「辶|しんにょう」, which marks movement. On top are two hands holding something up. Carrying something along the road to someone: to send. The kun'yomi 「おく」 gives 「送る|おくる」, to send, and also to see someone off. The on'yomi 「そう」 is in 「送料|そうりょう」, postage, 「送金|そうきん」, sending money, and 「放送|ほうそう」, broadcasting, sending out on the air. To recap: hands carrying something down the road, meaning to send.",
+    ja: "[母|はは]にメールを[送|おく|*]りました。", en: "I sent my mother an email." },
+  "幸": {
+    explain: "This kanji began as a picture of handcuffs. The traditional explanation: escaping the handcuffs, getting away free, is good fortune. Happiness, luck. The kun'yomi 「しあわ」 gives 「幸せ|しあわせ」, happiness. 「さいわ」 gives 「幸い|さいわい」, fortunately. The on'yomi 「こう」 is in 「幸運|こううん」, good fortune, and 「幸福|こうふく」, happiness. Add 「不|ふ」, not, and you get 「不幸|ふこう」, misfortune. To recap: free of the handcuffs, meaning happiness.",
+    ja: "とても[幸|しあわ|*]せです。", en: "I'm very happy." },
+  "計": {
+    explain: "On the left is the speech radical, 「言|ごんべん」. On the right is 「十|じゅう」, ten. Counting out loud by tens: to measure, to plan. The on'yomi 「けい」 is in 「計画|けいかく」, a plan, and 「合計|ごうけい」, the total. The kun'yomi 「はか」 gives 「計る|はかる」, to measure, like time or temperature. And 「時計|とけい」, a time measurer, is a clock or watch, with a special reading. To recap: counting by tens, meaning to measure.",
+    ja: "[新|あたら]しい[時計|とけい|*]を[買|か]いました。", en: "I bought a new watch." },
+  "遅": {
+    explain: "It rides on the road radical, 「辶|しんにょう」, the clue for movement. On top is 「犀|さい」, a rhinoceros, in the old form, or a sheep in the newer one. A heavy animal plodding down the road: slow, late. The kun'yomi 「おく」 gives 「遅れる|おくれる」, to be late, and 「乗り遅れる|のりおくれる」, to be too late to board, to miss the train. 「おそ」 gives 「遅い|おそい」, slow, late. The on'yomi 「ち」 is in 「遅刻|ちこく」, being late for school or work. To recap: a heavy animal on the road, meaning late.",
+    ja: "[電車|でんしゃ]に[乗り遅|のりおく|*]れました。", en: "I missed the train." },
+  "配": {
+    explain: "On the left is 「酉|とり」, a sake jar, the radical for alcohol and fermenting. On the right is 「己|おのれ」, a kneeling person. A person kneeling by the sake jar, pouring and handing out cups: to distribute, to deliver. The kun'yomi 「くば」 gives 「配る|くばる」, to hand out. The on'yomi 「はい」 is in 「配達|はいたつ」, delivery, and 「宅配便|たくはいびん」, home delivery. After 「ん」 it becomes 「ぱい」: 「心配|しんぱい」, a heart spread thin, worry. To recap: handing out sake, meaning to distribute.",
+    ja: "[母|はは]が[心配|しんぱい|*]しています。", en: "My mother is worried." },
+  "弟": {
+    explain: "Often explained as a cord wound around a stick in order, one turn after another: sequence, the one who comes after. Younger brother. The kun'yomi 「おとうと」 is your younger brother. The on'yomi 「だい」 is in 「兄弟|きょうだい」, older and younger brother, siblings. 「で」 is in 「弟子|でし」, a disciple, an apprentice who follows the master. The family set: 「兄|あに」, 「弟|おとうと」, 「姉|あね」, 「妹|いもうと」. To recap: the one who comes after, meaning younger brother.",
+    ja: "[弟|おとうと|*]は[高校生|こうこうせい]です。", en: "My younger brother is a high school student." },
+  "妹": {
+    explain: "On the left is the woman radical, 「女|おんなへん」. On the right is 「未|み」, not yet, a tree that hasn't grown its full branches, which gives the sound まい. A woman not yet grown: younger sister. The kun'yomi 「いもうと」 is your younger sister. The on'yomi 「まい」 is in 「姉妹|しまい」, sisters, and 「姉妹校|しまいこう」, a sister school. Careful: 「未|み」 and 「末|すえ」, the end, look alike; 未 has the shorter top line. To recap: a woman not yet grown, meaning younger sister.",
+    ja: "[妹|いもうと|*]は[絵|え]が[上手|じょうず]です。", en: "My younger sister is good at drawing." },
+  /* ---------------- Lesson 22 ---------------- */
+  "記": {
+    explain: "On the left is the speech radical, 「言|ごんべん」: words. On the right is 「己|おのれ」, self, which gives the sound き. Putting your own words down: to write down, to record. Its on'yomi is 「き」. 「日記|にっき」, a day record, is a diary, and this lesson's reading is 「桜さんの日記|さくらさんのにっき」, Sakura's diary. 「記事|きじ」 is a news article. 「暗記|あんき」, recording in the dark, is memorizing. 「記入|きにゅう」 is filling in a form. To recap: your own words, meaning to write down.",
+    ja: "[毎晩|まいばん][日記|にっき|*]を[書|か]きます。", en: "I write in my diary every night." },
+  "銀": {
+    explain: "On the left is the metal radical, 「金|かねへん」, gold squeezed narrow. It marks metals: 「鉄|てつ」, iron, 「銅|どう」, copper. On the right is 「艮|こん」, which gives the sound. A metal: silver. Its on'yomi is 「ぎん」. 「銀行|ぎんこう」, a silver shop, is a bank; the name dates from when Chinese money was silver. 「銀メダル|ぎんメダル」 is a silver medal. And 「銀世界|ぎんせかい」, a silver world, is a landscape covered in snow. To recap: a metal, meaning silver.",
+    ja: "[銀行|ぎんこう|*]でお[金|かね]をおろします。", en: "I take out money at the bank." },
+  "回": {
+    explain: "A picture of a whirlpool or a spiral: a box turning inside a box. To turn, to go around, and how many times around. The on'yomi 「かい」 counts times: 「一回|いっかい」, once, 「三回|さんかい」, three times. 「最終回|さいしゅうかい」 is the last episode. The kun'yomi 「まわ」 gives 「回る|まわる」, to spin, and 「回す|まわす」, to turn something. 「回転寿司|かいてんずし」, rotating sushi, is conveyor-belt sushi. To recap: a box turning in a box, meaning times, and to turn.",
+    ja: "[一週間|いっしゅうかん]に[一回|いっかい|*]テニスをします。", en: "I play tennis once a week." },
+  "夕": {
+    explain: "A picture of a crescent moon, rising as the day ends. Evening. It only has kun'yomi, 「ゆう」. 「夕方|ゆうがた」 is evening. 「夕食|ゆうしょく」 is dinner, the evening meal. 「夕日|ゆうひ」 is the evening sun. And 「七夕|たなばた」, the seventh evening, is the star festival on July seventh, with a special reading. As a part, 「夕」 is in 「名|な」, calling your name in the dark, 「多|おお」, two moons piled, and 「夜|よる」. To recap: a crescent moon, meaning evening.",
+    ja: "[夕方|ゆうがた|*]に[散歩|さんぽ]します。", en: "I take a walk in the evening." },
+  "黒": {
+    explain: "The old form showed a window or chimney on top, with smoke and soot, over 「火|ひ」, fire, the four dots at the bottom. The color of soot from the fire: black. The kun'yomi 「くろ」 gives 「黒い|くろい」, black, and family names like 「黒木|くろき」, black tree. The on'yomi 「こく」 is in 「黒板|こくばん」, a blackboard. 「白黒|しろくろ」 is black and white. To recap: soot from a fire, meaning black.",
+    ja: "[黒|くろ|*]いかばんを[持|も]っています。", en: "I have a black bag." },
+  "用": {
+    explain: "Often explained as a picture of a fence or a wooden bucket, a useful thing. To use, and a task, something to be used for. Its on'yomi is 「よう」. 「用事|ようじ」 is an errand, something to take care of. 「用意|ようい」 is preparation, readying things for use. After a noun, 「用|よう」 means for: 「子供用|こどもよう」, for children. And 「費用|ひよう」 is the cost. A handy phrase: 「用事があります|ようじがあります」, I have something to do, a polite excuse. To recap: a useful thing, meaning to use, and a task.",
+    ja: "[今日|きょう]は[用事|ようじ|*]があります。", en: "I have something to take care of today." },
+  "末": {
+    explain: "「木|き」, a tree, with a long line at the very top, marking the tips of the branches. The end, the tip. Compare 「本|ほん」, a tree with its root marked, the origin. And careful with 「未|み」, not yet, whose top line is shorter. The on'yomi 「まつ」 is in 「週末|しゅうまつ」, the end of the week, the weekend, 「月末|げつまつ」, the end of the month, and 「年末|ねんまつ」, year-end. The kun'yomi 「すえ」 is the end. To recap: the tips of a tree, meaning the end.",
+    ja: "[週末|しゅうまつ|*]は[家|いえ]で[休|やす]みます。", en: "I rest at home on the weekend." },
+  "待": {
+    explain: "On the left is the step radical, 「彳|ぎょうにんべん」, someone on the road. On the right is 「寺|じ」, temple, which gives the sound. Standing on the road outside the temple: to wait. The kun'yomi 「ま」 gives 「待つ|まつ」, to wait. 「まち」 is in 「待合室|まちあいしつ」, a waiting room. The on'yomi 「たい」 is in 「期待|きたい」, expectation, and 「招待|しょうたい」, an invitation. 「寺」 lends its sound to 「時|じ」, 「持|じ」 and 「特|とく」 too. To recap: on the road by the temple, meaning to wait.",
+    ja: "ちょっと[待|ま|*]ってください。", en: "Please wait a moment." },
+  "残": {
+    explain: "On the left is 「歹|がつへん」, a radical for bones, the remains of the dead. On the right is a shape of crossed spears, cutting things down. What's left after the cutting: to remain. The kun'yomi 「のこ」 gives 「残る|のこる」, to be left, and 「残す|のこす」, to leave behind. The on'yomi 「ざん」 is in 「残業|ざんぎょう」, leftover work, overtime, and 「残念|ざんねん」, a thought left behind, what a shame. To recap: bones left after the battle, meaning to remain.",
+    ja: "[毎日|まいにち][残業|ざんぎょう|*]しています。", en: "I work overtime every day." },
+  "駅": {
+    explain: "On the left is the horse radical, 「馬|うまへん」, with its mane and four legs. On the right is a shape meaning to measure out, in stages. Long ago, roads had relay stations where messengers swapped tired horses for fresh ones. A horse stop: a station. Its on'yomi is 「えき」. 「駅|えき」 is a train station, 「東京駅|とうきょうえき」 is Tokyo Station, and 「駅員|えきいん」 is a station attendant. 「駅前|えきまえ」, in front of the station, is often a town's busiest spot. To recap: a horse relay stop, meaning station.",
+    ja: "[駅|えき|*]で[会|あ]いましょう。", en: "Let's meet at the station." },
+  "番": {
+    explain: "On top is 「釆|はん」, often explained as an animal's paw prints. Underneath is 「田|た」, a field. Prints crossing the field one after another: taking turns, order, number. Its on'yomi is 「ばん」. 「一番|いちばん」 is number one, the best. 「番号|ばんごう」 is a number, like a phone number. 「順番|じゅんばん」 is turn, order. 「番組|ばんぐみ」 is a TV program. And 「交番|こうばん」, taking turns standing guard, is the police box on the corner. To recap: tracks in order, meaning number.",
+    ja: "[電話番号|でんわばんごう|*]を[教|おし]えてください。", en: "Please tell me your phone number." },
+  "説": {
+    explain: "On the left is the speech radical, 「言|ごんべん」. On the right is 「兑|だ」, a person with arms open, opening up. Opening something up with words: to explain, and a theory. The on'yomi 「せつ」 is in 「説明|せつめい」, an explanation, making it clear. 「小説|しょうせつ」, small talk, a story, is a novel, and 「小説家|しょうせつか」 is a novelist. It shrinks to 「せっ」 in 「説教|せっきょう」, a sermon. To recap: opening up with words, meaning to explain.",
+    ja: "[先生|せんせい]がもう[一度|いちど][説明|せつめい|*]しました。", en: "The teacher explained it once more." },
+  "案": {
+    explain: "On top is 「安|あん」, a woman safe under a roof, which gives the sound. Underneath is 「木|き」, wood. A wooden desk where you sit and think things over calmly: a plan, an idea. Its on'yomi is 「あん」. 「案|あん」 alone is an idea or proposal. 「提案|ていあん」 is a proposal you put forward. 「案内|あんない」, laying out the inside, is guiding someone around, and 「案内所|あんないじょ」 is an information desk. To recap: a calm wooden desk, meaning idea.",
+    ja: "[町|まち]を[案内|あんない|*]します。", en: "I'll show you around town." },
+  "内": {
+    explain: "A box with an open top, 「冂|けいがまえ」, and a person, 「人|ひと」, going in. Inside. The on'yomi 「ない」 is in 「国内|こくない」, inside the country, domestic, 「内科|ないか」, internal medicine, and 「案内|あんない」, guiding. The kun'yomi 「うち」 is inside: 「内側|うちがわ」, the inner side. Fun fact: 「家内|かない」, inside the house, is a traditional way a man refers to his own wife. To recap: a person stepping into a box, meaning inside.",
+    ja: "[国内|こくない|*][旅行|りょこう]が[好|す]きです。", en: "I like traveling within the country." },
+  "忘": {
+    explain: "On top is 「亡|ぼう」, lost, gone, which gives the sound. At the bottom is 「心|こころ」, the heart and mind. Something gone from the mind: to forget. The kun'yomi 「わす」 gives 「忘れる|わすれる」, to forget, and 「忘れ物|わすれもの」, a thing left behind. The on'yomi 「ぼう」 is in 「忘年会|ぼうねんかい」, a forget-the-year party, the work party every December. Compare 「忙|いそが」, busy: the same 「亡」 with the standing heart on the left, a heart lost in work. To recap: gone from the heart, meaning to forget.",
+    ja: "[宿題|しゅくだい]を[忘|わす|*]れました。", en: "I forgot my homework." },
+  "守": {
+    explain: "The roof radical, 「宀|うかんむり」, over 「寸|すん」, a hand. A hand watching over the house: to protect, to keep. The kun'yomi 「まも」 gives 「守る|まもる」, to protect, and to keep a promise. 「お守り|おまもり」 is a lucky charm from a shrine. The on'yomi 「す」 is in 「留守|るす」, keeping the house while you're away, so not at home. 「しゅ」 is in 「守衛|しゅえい」, a security guard. To recap: a hand under a roof, meaning to protect.",
+    ja: "[約束|やくそく]を[守|まも|*]ります。", en: "I keep my promises." },
+  /* ---------------- Lesson 23 ---------------- */
+  "顔": {
+    explain: "On the right is the head radical, 「頁|おおがい」, a person with a big head. It marks heads and faces: 「頭|あたま」, 「題|だい」. On the left is 「彦|げん」, a handsome man, which gives the sound. The head's handsome front: the face. The kun'yomi 「かお」 is face, and it softens to 「がお」 in 「笑顔|えがお」, a smiling face. 「顔色|かおいろ」 is your complexion. 「顔文字|かおもじ」, face letters, are emoticons like (^_^). The on'yomi 「がん」 is in 「洗顔|せんがん」, washing your face. To recap: the front of the head, meaning face.",
+    ja: "[顔|かお|*]を[洗|あら]います。", en: "I wash my face." },
+  "悲": {
+    explain: "On top is 「非|ひ」, which shows two wings spread apart, things pulling away from each other. It gives the sound ひ. At the bottom is 「心|こころ」, the heart. A heart torn apart: sad. The kun'yomi 「かな」 gives 「悲しい|かなしい」, sad, and 「悲しむ|かなしむ」, to grieve. The on'yomi 「ひ」 is in 「悲劇|ひげき」, a tragedy, and 「悲惨|ひさん」, miserable. To recap: a heart pulled apart, meaning sad.",
+    ja: "その[映画|えいが]は[悲|かな|*]しかったです。", en: "That movie was sad." },
+  "怒": {
+    explain: "On top is 「奴|ど」, a woman beside a hand: a servant, which gives the sound ど. At the bottom is 「心|こころ」, the heart. A heart pushed too far: anger. The kun'yomi 「おこ」 gives 「怒る|おこる」, to get angry. 「いか」 gives 「怒り|いかり」, anger, rage. The on'yomi 「ど」 is in 「喜怒哀楽|きどあいらく」, joy, anger, sorrow, pleasure: the four human emotions. To recap: a heart pushed too far, meaning anger.",
+    ja: "[父|ちち]は[怒|おこ|*]っています。", en: "My father is angry." },
+  "違": {
+    explain: "It rides on the road radical, 「辶|しんにょう」. On top is 「韋|い」, two feet going opposite ways around a wall, which gives the sound い. Going separate ways: to differ. The kun'yomi 「ちが」 gives 「違う|ちがう」, to be different, and the everyday no, that's wrong. 「違い|ちがい」 is a difference, and 「間違える|まちがえる」 is making a mistake. The on'yomi 「い」 is in 「違法|いほう」, against the law, illegal. To recap: feet going opposite ways, meaning to differ.",
+    ja: "[答|こた]えが[違|ちが|*]います。", en: "The answer is wrong." },
+  "変": {
+    explain: "This is simplified from an older kanji with tangled threads and a hand: straightening threads that keep changing shape. Change, and something gone strange, abnormal. The on'yomi 「へん」 is in 「変|へん」, strange, 「大変|たいへん」, a big change, terrible, tough, and 「変化|へんか」, change. The kun'yomi 「か」 gives 「変える|かえる」, to change something, and 「変わる|かわる」, to change by itself. To recap: tangled threads changing shape, meaning change, and strange.",
+    ja: "[変|へん|*]な[音|おと]がしました。", en: "I heard a strange sound." },
+  "比": {
+    explain: "Two people, 「匕|ひ」, standing side by side, facing the same way. Put next to each other: to compare. Compare 「北|きた」, north, two people back to back. The kun'yomi 「くら」 gives 「比べる|くらべる」, to compare. The on'yomi 「ひ」 is in 「比較|ひかく」, comparison, 「比例|ひれい」, proportion, and 「対比|たいひ」, contrast. To recap: two people side by side, meaning to compare.",
+    ja: "[東京|とうきょう]と[大阪|おおさか]を[比|くら|*]べます。", en: "I'll compare Tokyo and Osaka." },
+  "情": {
+    explain: "On the left is the standing heart, 「忄|りっしんべん」, the clue for feelings. On the right is 「青|せい」, fresh and pure, which gives the sound. The heart's true color: emotion, feeling. The on'yomi 「じょう」 is in 「感情|かんじょう」, emotion, 「表情|ひょうじょう」, an expression on your face, 「友情|ゆうじょう」, friendship, and 「同情|どうじょう」, sympathy, the same feeling. 「情報|じょうほう」 is information. The kun'yomi 「なさ」 gives 「情け|なさけ」, mercy. To recap: the heart's true color, meaning emotion.",
+    ja: "[彼女|かのじょ]の[表情|ひょうじょう|*]が[変|か]わりました。", en: "Her expression changed." },
+  "感": {
+    explain: "On top is 「咸|かん」, which gives the sound and means all, everything. At the bottom is 「心|こころ」, the heart. Everything stirring the heart: to feel, to sense. Its on'yomi is 「かん」. 「感じる|かんじる」 is to feel. 「感動|かんどう」, a heart moved, is being moved or touched. 「感情|かんじょう」 is emotion. 「感謝|かんしゃ」 is gratitude, and 「感想|かんそう」 is your impression of something. To recap: everything stirring the heart, meaning to feel.",
+    ja: "その[話|はなし]に[感動|かんどう|*]しました。", en: "I was moved by that story." },
+  "調": {
+    explain: "On the left is the speech radical, 「言|ごんべん」. On the right is 「周|しゅう」, all the way around. Words going all the way around a subject: to investigate, and to tune, to put in order. The kun'yomi 「しら」 gives 「調べる|しらべる」, to look into, to look up. The on'yomi 「ちょう」 is in 「調査|ちょうさ」, a survey, and 「調子|ちょうし」, condition, the way things are tuned. 「強調|きょうちょう」 is emphasis. To recap: words all the way around, meaning to investigate.",
+    ja: "[辞書|じしょ]で[調|しら|*]べます。", en: "I'll look it up in the dictionary." },
+  "査": {
+    explain: "On top is 「木|き」, a tree, wood. Underneath is 「且|かつ」, a stand or a stack. Wood stacked up to check it, or a wooden barrier where things are inspected. To inspect. Its on'yomi is 「さ」. 「調査|ちょうさ」 is a survey. 「検査|けんさ」 is an inspection, like a medical checkup. 「審査|しんさ」 is screening, judging. And 「捜査|そうさ」 is a police investigation. To recap: wood stacked for checking, meaning to inspect.",
+    ja: "[病院|びょういん]で[検査|けんさ|*]を[受|う]けます。", en: "I'll have a checkup at the hospital." },
+  "果": {
+    explain: "A picture of fruit on a tree: 「田|た」 on top is the round fruit, and 「木|き」 below is the tree. Fruit, and the result that something bears. The on'yomi 「か」 is in 「結果|けっか」, a result, what the knot ties up, 「果汁|かじゅう」, fruit juice, and 「効果|こうか」, an effect. The kun'yomi 「は」 gives 「果たす|はたす」, to carry out to the end. 「果物|くだもの」, fruit, has a special reading. To recap: fruit on a tree, meaning fruit, and result.",
+    ja: "テストの[結果|けっか|*]はよかったです。", en: "The test results were good." },
+  "化": {
+    explain: "On the left is a person standing, 「亻|にんべん」. On the right is a person upside down. A person flipped over, turned into something else: to change into. The on'yomi 「か」 is in 「文化|ぶんか」, culture, 「化学|かがく」, the study of changing substances, chemistry, and 「変化|へんか」, change. 「け」 is in 「化粧|けしょう」, makeup, changing your look. The kun'yomi 「ば」 gives 「お化け|おばけ」, a ghost, something that changes shape. As a part, it's under the grass in 「花|はな」, flower. To recap: a person flipped over, meaning to change into.",
+    ja: "[日本|にほん]の[文化|ぶんか|*]に[興味|きょうみ]があります。", en: "I'm interested in Japanese culture." },
+  "横": {
+    explain: "On the left is 「木|き」, wood. On the right is 「黄|き」, yellow, which once gave the sound. A wooden crossbar laid sideways, like the bar across a gate: sideways, horizontal. The kun'yomi 「よこ」 is side: 「駅の横|えきのよこ」, beside the station. 「横書き|よこがき」 is writing across, horizontally. 「横綱|よこづな」, the side rope, is sumo's grand champion, who wears a thick rope belt. The on'yomi 「おう」 is in 「横断|おうだん」, cutting across, crossing. To recap: a wooden crossbar, meaning sideways.",
+    ja: "[銀行|ぎんこう]は[駅|えき]の[横|よこ|*]にあります。", en: "The bank is next to the station." },
+  "相": {
+    explain: "On the left is 「木|き」, a tree. On the right is 「目|め」, an eye. Someone looking carefully at a tree, and the tree looking back: each other, mutual. The kun'yomi 「あい」 gives 「相手|あいて」, the other hand, the other party, a partner. The on'yomi 「そう」 is in 「相談|そうだん」, talking things over together, a consultation. 「しょう」 is in 「首相|しゅしょう」, the prime minister. To recap: eye and tree looking at each other, meaning mutual.",
+    ja: "[先生|せんせい]に[相談|そうだん|*]します。", en: "I'll talk it over with my teacher." },
+  "答": {
+    explain: "On top is the bamboo radical, 「⺮|たけかんむり」. Underneath is 「合|ごう」, to fit together. Bamboo strips fitting back together, like a tally that matches: an answer that fits the question. The kun'yomi 「こた」 gives 「答える|こたえる」, to answer, and 「答え|こたえ」, the answer. The on'yomi 「とう」 is in 「回答|かいとう」, a reply, and 「正答|せいとう」, the correct answer. Its partner is 「問|もん」, a question, a mouth at the gate. To recap: bamboo pieces that fit, meaning answer.",
+    ja: "[質問|しつもん]に[答|こた|*]えてください。", en: "Please answer the question." }
 });

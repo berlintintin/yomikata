@@ -315,6 +315,10 @@ header .right{display:flex;align-items:center;gap:10px}
 #ws-extra{width:100%}
 #ws-extra .lessonbox{margin-top:16px}
 .wcount{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 0}
+/* "← back · space pause · → next", shown only where there's a keyboard and mouse */
+.keyhint{display:none;text-align:center;color:var(--muted);font-size:12px;margin:8px 0 0}
+.keyhint kbd{font:inherit;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 1px}
+@media (hover:hover) and (pointer:fine){.keyhint{display:block}}
 /* With explanations switched off, these stay under the meaning for the whole
    slide, so you can ask about just the word you're stuck on. */
 .askwhy{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;min-height:0}
@@ -529,10 +533,11 @@ header .right{display:flex;align-items:center;gap:10px}
     <div class="card" id="sl-card"></div>
   </div>
   <div class="slidefoot">
-    <button class="btn" id="sl-prev">‹ Kanji</button>
-    <button class="btn primary" id="sl-play">⏸ Pause</button>
-    <button class="btn" id="sl-next">Kanji ›</button>
+    <button class="btn" id="sl-prev" title="Back (← key)" aria-keyshortcuts="ArrowLeft">‹ Kanji</button>
+    <button class="btn primary" id="sl-play" title="Pause / play (space bar)" aria-keyshortcuts="Space">⏸ Pause</button>
+    <button class="btn" id="sl-next" title="Next (→ key)" aria-keyshortcuts="ArrowRight">Kanji ›</button>
   </div>
+  <div class="keyhint" aria-hidden="true"><kbd>←</kbd> back · <kbd>space</kbd> pause / play · <kbd>→</kbd> next</div>
 </section>
 
 <!-- WORDS (passive word slideshow) -->
@@ -555,10 +560,11 @@ header .right{display:flex;align-items:center;gap:10px}
   </div>
   <div class="wcount" id="ws-count"></div>
   <div class="slidefoot">
-    <button class="btn" id="ws-prev">‹ Back</button>
-    <button class="btn primary" id="ws-play">⏸ Pause</button>
-    <button class="btn" id="ws-next">Next ›</button>
+    <button class="btn" id="ws-prev" title="Back (← key)" aria-keyshortcuts="ArrowLeft">‹ Back</button>
+    <button class="btn primary" id="ws-play" title="Pause / play (space bar)" aria-keyshortcuts="Space">⏸ Pause</button>
+    <button class="btn" id="ws-next" title="Next (→ key)" aria-keyshortcuts="ArrowRight">Next ›</button>
   </div>
+  <div class="keyhint" aria-hidden="true"><kbd>←</kbd> back · <kbd>space</kbd> pause / play · <kbd>→</kbd> next</div>
 </section>
 
 <!-- SUMMARY -->
@@ -574,7 +580,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="btn quiet" id="sum-home">Home</button>
   </div>
 </section>
-<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.30a</span></div>
+<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.32a</span></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -2039,6 +2045,31 @@ document.addEventListener('keydown', e => {
   if (!$('#s-round').classList.contains('active')) return;
   if (e.key === 'Enter' && $('#nextrow').style.display !== 'none') $('#btn-next').click();
   if (/^[1-5]$/.test(e.key) && e.target.tagName !== 'INPUT' && $('#nextrow').style.display === 'none') { const b = $('#answers').querySelectorAll('button')[+e.key - 1]; if (b) b.click(); }
+});
+
+/* ---- Slideshow keys: ← back, space bar pause / play, → next ----
+   Works in both slideshows (🎧 Pronunciations and 💥 Kanji Super-Combo! Words).
+   Each key presses the matching on-screen button, so it does exactly what a
+   tap does (and, like a tap, lets iPhone/iPad speak). Keys are left alone
+   while you're in a text box, slider or voice menu, where the arrows and space
+   already do something, and when Ctrl/Cmd/Alt are held. */
+const SLIDESHOW_KEYS = {
+  's-slide': {ArrowLeft: '#sl-prev', ' ': '#sl-play', ArrowRight: '#sl-next'},
+  's-words': {ArrowLeft: '#ws-prev', ' ': '#ws-play', ArrowRight: '#ws-next'}
+};
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+  const screen = Object.keys(SLIDESHOW_KEYS).find(id => $('#' + id).classList.contains('active'));
+  if (!screen) return;
+  const focused = document.activeElement;
+  if (focused && (/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName) || focused.isContentEditable)) return;
+  const buttonSelector = SLIDESHOW_KEYS[screen][event.key === 'Spacebar' ? ' ' : event.key];
+  if (!buttonSelector) return;
+  event.preventDefault();          // no page scroll on space, and no double press of a focused button
+  if (event.repeat) return;        // holding a key down doesn't race through slides
+  // A focused button would also be "pressed" by the space bar; take focus off it first.
+  if (focused && focused.tagName === 'BUTTON') focused.blur();
+  $(buttonSelector).click();
 });
 
 /* ================= MINI-LESSONS (yomikata-notes.js) =================

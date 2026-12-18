@@ -1,6 +1,6 @@
 # 読み方 Yomikata
 
-A kanji **readings** trainer for Genki, lessons 3–19. Most kanji apps teach one
+A kanji **readings** trainer for Genki, lessons 3–23. Most kanji apps teach one
 meaning per character; this one drills the thing that actually stops you mid-sentence —
 which reading fires in which compound, and why.
 
@@ -26,6 +26,13 @@ Pick any range of lessons, then choose a mode:
 | **On or kun?** | Drag a kanji's real readings into the right box; leave the impostors. |
 | **Pronunciations** | A passive, spoken slideshow — each kanji's readings with an example word. |
 | **💥 Kanji Super-Combo! Words** | A passive, spoken slideshow of whole words, one per slide, shuffled from your lessons. Shows the word, waits, says the reading, waits, says the meaning, then an example sentence and why the word uses its kanji: 💡 short (what each kanji means and how they add up) or 📖 long (plus radical clues, related words, stories). Keeps the screen awake while it plays. |
+
+**Order (every mode):** under the lesson range there's an Order switch, also in both
+slideshows' ⚙ Settings, and it's one shared setting. *Random* is the default, with the
+usual weighting toward words you miss. *Lesson order* goes straight through the range
+in book order (lowest lesson first, then the order in `yomikata-content.js`), loops
+back at the end, and shows "3 of 16 · lesson order". Each mode remembers where it
+left off (localStorage key `yomikata-order`).
 
 Plus a per-kanji lookup with every reading, every word, and a focused drill, and a
 search box above it: type a reading (りょうり or ryouri), an English meaning or kanji
@@ -53,7 +60,7 @@ Everything Genki-specific lives in `yomikata-content.js` — `index.html` never 
 editing. Add a block:
 
 ```js
-lessons[20] = [
+lessons[24] = [
   {ch:'漢', mn:'meaning', on:['オン'], kun:['くん'], words:[
     ['漢字', 'かん.じ', 'kanji'],
     ['漢の国', 'かん.の.くに', 'the land of Han', true]
