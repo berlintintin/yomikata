@@ -254,7 +254,8 @@ header .right{display:flex;align-items:center;gap:10px}
 .story{font-size:25px;line-height:2.05;text-align:left;padding:4px 2px}
 .story rt{font-size:.36em}
 /* Story time reader */
-.story ruby.hlw{background:linear-gradient(transparent 52%,var(--hi-soft) 52%);border-radius:3px;cursor:pointer}
+/* ★ words: a bold marker band (the plain rgba line is for browsers without color-mix) */
+.story ruby.hlw{background:linear-gradient(transparent 42%,rgba(224,178,60,.4) 42%);background:linear-gradient(transparent 42%,color-mix(in srgb,var(--hi) 42%,transparent) 42%);border-radius:3px;cursor:pointer}
 .story.allfuri rt{visibility:visible}
 .storybar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1.5px solid var(--line);margin-bottom:14px}
 .storybar .st-note{color:var(--muted);font-size:14px}
@@ -262,6 +263,14 @@ header .right{display:flex;align-items:center;gap:10px}
 .storylessons[hidden]{display:none}
 .storylessons .stl-label{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
 .storylessons .lp{min-width:42px;padding:5px 10px;font-size:15px}
+#st-kinds{margin-top:-8px}
+#st-kinds .lp{font-size:14px;padding:5px 14px}
+#st-kinds .lp small{opacity:.7;font-weight:500;margin-left:3px}
+/* In an all-words story: the lesson's other words get a dotted underline, ★ words the marker */
+.story ruby.lw{border-bottom:2px dotted var(--hi);cursor:pointer}
+.st-legend{font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
+.st-legend .k1{background:linear-gradient(transparent 42%,rgba(224,178,60,.4) 42%);background:linear-gradient(transparent 42%,color-mix(in srgb,var(--hi) 42%,transparent) 42%);padding:0 3px}
+.st-legend .k2{border-bottom:2px dotted var(--hi);padding:0 2px}
 #s-story .storyhead{flex-wrap:wrap}
 #s-story .st-tools{display:flex;gap:6px;flex-wrap:wrap}
 #s-story .st-tools .lp{padding:5px 12px;font-size:14px}
@@ -480,7 +489,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="mode" data-mode="cloze"><span class="ic">👂</span><span class="d"><b>Sound cloze</b><span>Hear a random word, find the missing kanji</span></span><em></em></button>
     <button class="mode" data-mode="build"><span class="ic">🧩</span><span class="d"><b>Build a word</b><span>Hear a random word, pick the piece that completes it</span></span><em></em></button>
     <button class="mode" data-mode="type"><span class="ic">⌨️</span><span class="d"><b>Type the reading</b><span>See the word in kanji, type it in hiragana; tap a kanji if you're stuck</span></span><em></em></button>
-    <button class="mode" data-mode="story"><span class="ic">📜</span><span class="d"><b>Story time</b><span>A story for each lesson with all its highlighted words; tap a word for its reading, again for its meaning</span></span><em></em></button>
+    <button class="mode" data-mode="story"><span class="ic">📜</span><span class="d"><b>Story time</b><span>Two stories per lesson: one with its highlighted words, one with every word. Tap a word for its reading, again for its meaning</span></span><em></em></button>
     <button class="mode" data-mode="fill"><span class="ic">✍️</span><span class="d"><b>Write the readings</b><span>See a kanji, type its on'yomi and kun'yomi from memory</span></span><em></em></button>
     <button class="mode" data-mode="sort"><span class="ic">🗂</span><span class="d"><b>On or kun?</b><span>Drag a kanji's real readings into the right box; leave the impostors</span></span><em></em></button>
   </div>
@@ -532,7 +541,9 @@ header .right{display:flex;align-items:center;gap:10px}
     <span class="st-note">Tap a word for its reading · tap again for its meaning</span>
   </div>
   <div class="storylessons" id="st-lessons" role="radiogroup" aria-label="Which lesson's story"></div>
+  <div class="storylessons" id="st-kinds" role="radiogroup" aria-label="Which story"></div>
   <div class="storyhead" id="st-head"></div>
+  <div class="st-legend" id="st-legend"></div>
   <div class="story kj" id="st-body"></div>
   <div class="storytr" id="st-tr" hidden></div>
 </section>
@@ -601,7 +612,7 @@ header .right{display:flex;align-items:center;gap:10px}
     <button class="btn quiet" id="sum-home">Home</button>
   </div>
 </section>
-<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.34a</span></div>
+<div class="sig"><span class="logo"><span class="brand">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span class="yr">2026</span><span class="build" title="Which version of the page this is. If it doesn't match the newest, your browser is showing a saved copy.">v11.35a</span></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -949,7 +960,8 @@ setScene(false);
 
 
 
-function isHL(w){ return (P.hl && Object.prototype.hasOwnProperty.call(P.hl, w.w)) ? !!P.hl[w.w] : HL.has(w.w); }
+// ★ for a word as listed in a lesson (your own star taps override the book)
+function isHL(w){ return (P.hl && Object.prototype.hasOwnProperty.call(P.hl, w.w)) ? !!P.hl[w.w] : bookHighlights(w.w, w.lesson); }
 function toggleHL(w){ P.hl = P.hl || {}; P.hl[w.w] = !isHL(w); save(); }
 
 /* ================= CONTENT (yomikata-content.js) ================= */
@@ -962,7 +974,13 @@ if (!C) {
   throw new Error('yomikata-content.js not loaded');
 }
 window.KANJI_LESSONS = C.lessons;
-const OTHER = C.other, OTHER_KUN = new Set(C.otherKun), WHY = C.why, HL = new Set(C.highlighted);
+const OTHER = C.other, OTHER_KUN = new Set(C.otherKun), WHY = C.why;
+/* The book highlights words lesson by lesson: 日記 is plain under 日 (lesson 4)
+   but highlighted under 記 (lesson 22). HL_BY_LESSON keeps that; HL is every
+   word highlighted anywhere. */
+const HL_BY_LESSON = Object.fromEntries(Object.entries(C.highlighted).map(([lesson, words]) => [lesson, new Set(words)]));
+const HL = new Set(Object.values(C.highlighted).flat());
+const bookHighlights = (word, lesson) => !!(HL_BY_LESSON[lesson] && HL_BY_LESSON[lesson].has(word));
 const SENTENCES = C.sentences, STORIES = C.stories;
 
 /* Console helper: yomikataCheck() validates everything in the content file. */
@@ -1010,17 +1028,18 @@ function yomikataCheck(){
       if (n.why && (n.why.match(/「/g) || []).length !== (n.why.match(/」/g) || []).length) problems.push(`words ${word}: a 「 has no matching 」`);
       if (n.ja && !/\[[^|\]]+\|[^|\]]+\|\*\]/.test(n.ja)) problems.push(`words ${word}: example has no [word|reading|*] target`);
     });
-    (C.highlighted || []).forEach(word => { if (allWords.has(word) && !wordNotes[word]) problems.push(`words: no explanation for ${word} yet`); });
+    [...HL].forEach(word => { if (allWords.has(word) && !wordNotes[word]) problems.push(`words: no explanation for ${word} yet`); });
   }
-  // Stories: each should use every highlighted word of its lesson, marked [word|reading|*]
-  // (or [form|reading|*word] for another form of it)
+  // Stories: a 'star' story marks exactly the lesson's highlighted words; an 'all'
+  // story marks every word the lesson lists. Marked as [word|reading|*], or
+  // [form|reading|*word] for another form of it.
   (C.stories || []).forEach(story => {
+    const name = `story L${story.lesson} ${story.kind}`;
     const marked = parseSentence(story.s).filter(t => t.target).map(t => t.base);
     const lessonWords = new Set((C.lessons[story.lesson] || []).flatMap(h => h.words.map(w => w[0])));
-    marked.forEach(word => { if (!lessonWords.has(word)) problems.push(`story L${story.lesson}: ${word} isn't a word in lesson ${story.lesson}`); });
-    const earlier = new Set(Object.keys(C.lessons).filter(n => +n < story.lesson).flatMap(n => C.lessons[n].flatMap(h => h.words.map(w => w[0]))));
-    [...lessonWords].filter(w => HL.has(w) && !earlier.has(w) && !marked.includes(w))
-      .forEach(word => problems.push(`story L${story.lesson}: highlighted word ${word} isn't in the story`));
+    const wanted = story.kind === 'all' ? lessonWords : (HL_BY_LESSON[story.lesson] || new Set());
+    marked.forEach(word => { if (!wanted.has(word)) problems.push(`${name}: ${word} is marked but isn't ${story.kind === 'all' ? 'a word' : 'highlighted'} in lesson ${story.lesson}`); });
+    [...wanted].filter(word => !marked.includes(word)).forEach(word => problems.push(`${name}: ${word} isn't in the story`));
   });
   const kanji = Object.values(C.lessons).flat().length;
   const words = Object.values(C.lessons).flat().reduce((a, h) => a + h.words.length, 0);
@@ -1044,7 +1063,11 @@ function buildModel(){
   })})));
   byChar = Object.fromEntries(HUBS.map(h => [h.ch, h]));
   HUB_WORDS = HUBS.flatMap(h => h.words);
-  UNIQUE_WORDS = [...new Map(HUB_WORDS.map(w => [w.w, w])).values()];
+  // One copy of each word: the copy a lesson highlights if there is one, otherwise
+  // the first (so 日記 counts as lesson 22's ★ word, not lesson 4's plain one)
+  const oneCopy = new Map();
+  HUB_WORDS.forEach(w => { const kept = oneCopy.get(w.w); if (!kept || (!bookHighlights(kept.w, kept.lesson) && bookHighlights(w.w, w.lesson))) oneCopy.set(w.w, w); });
+  UNIQUE_WORDS = [...oneCopy.values()];
   READING_OF = {};
   HUB_WORDS.forEach(w => w.chars.forEach((c, i) => { if (isKanji(c)) (READING_OF[c] = READING_OF[c] || new Set()).add(w.seg[i]); }));
   ALL_KANJI = Object.keys(READING_OF);
@@ -1841,9 +1864,10 @@ function wordBreakdown(w){
 
 /* ---- MODE: story time (numbered kanji in a paragraph, fill in every reading) ---- */
 /* ================= STORY TIME =================
-   One story per lesson (stories in yomikata-content.js), using every word the
-   book highlights in that lesson. With more than one lesson switched on, a row
-   of lesson buttons picks which story to read, one at a time.
+   Two stories per lesson (stories in yomikata-content.js): one with exactly the
+   words the book highlights in that lesson (★), one with every word the lesson
+   lists. A row of lesson buttons picks the lesson (when more than one is on),
+   and a ★ / All switch picks which of its two stories to read.
    Tap a word once: its furigana shows. Tap it again: a bubble with its meaning
    appears over it and fades after a couple of seconds. ★ words are highlighted. */
 
@@ -1865,7 +1889,7 @@ let storyTokens = [];        // the story, parsed into words and plain text
 let storyTipTimer = null;
 
 function openStoryTime(){
-  const lessonsWithStories = STOR.map(story => story.lesson);
+  const lessonsWithStories = [...new Set(STOR.map(story => story.lesson))];
   if (!lessonsWithStories.length) return;
   // Reopen the last story read if its lesson is still switched on; otherwise the first lesson
   if (!lessonsWithStories.includes(storyLessonShown)) {
@@ -1881,14 +1905,27 @@ function leaveStoryTime(){
 }
 
 function renderStoryTime(){
-  const lessons = STOR.map(story => story.lesson);
-  const story = STOR.find(s => s.lesson === storyLessonShown);
+  const lessons = [...new Set(STOR.map(story => story.lesson))];
+  const kind = P.storyKind === 'all' ? 'all' : 'star';
+  const story = STOR.find(s => s.lesson === storyLessonShown && s.kind === kind) || STOR.find(s => s.lesson === storyLessonShown);
+  const lessonHighlights = HL_BY_LESSON[storyLessonShown] || new Set();
 
   // Lesson buttons, centered; only worth showing when there's more than one lesson
   const row = $('#st-lessons');
   row.hidden = lessons.length < 2;
   row.innerHTML = `<span class="stl-label">Lesson</span>` + lessons.map(n =>
     `<button class="lp${n === storyLessonShown ? ' on' : ''}" role="radio" aria-checked="${n === storyLessonShown}" data-lesson="${n}">${n}</button>`).join('');
+  // Which of the lesson's two stories: just its ★ words, or every word it lists
+  const countOf = k => { const st = STOR.find(s => s.lesson === storyLessonShown && s.kind === k); return st ? new Set(parseSentence(st.s).filter(t => t.target).map(t => t.base)).size : 0; };
+  $('#st-kinds').innerHTML = ['star', 'all'].map(k =>
+    `<button class="lp${k === story.kind ? ' on' : ''}" role="radio" aria-checked="${k === story.kind}" data-kind="${k}">${k === 'star' ? '★ Highlighted words' : 'All words'}<small>${countOf(k)}</small></button>`).join('');
+  $('#st-kinds').querySelectorAll('button').forEach(button => button.onclick = () => {
+    if (button.dataset.kind === story.kind) return;
+    P.storyKind = button.dataset.kind; save();
+    clearTimeout(storyTipTimer);
+    try { speechSynthesis.cancel(); } catch(e) {}
+    renderStoryTime();
+  });
   row.querySelectorAll('button').forEach(button => button.onclick = () => {
     const picked = +button.dataset.lesson;
     if (picked === storyLessonShown) return;
@@ -1901,19 +1938,23 @@ function renderStoryTime(){
   // Title and tools: read aloud, all furigana on/off, English on/off
   const allFurigana = !!P.storyAllFurigana;
   $('#st-head').innerHTML = `<div><b class="kj">${story.t}</b><span>第${story.lesson}課 · ${story.en}</span></div>
-    <div class="st-tools">
+    <div class="st-tools" data-kind="${story.kind}">
       <button class="lp" id="st-read" title="Read the story aloud (tap again to stop)">🔊 読む</button>
       <button class="lp${allFurigana ? ' on' : ''}" id="st-furi" aria-pressed="${allFurigana}" title="Show furigana on every word">あ Furigana</button>
       <button class="lp" id="st-en" aria-pressed="false" title="Show the English translation">EN</button>
     </div>`;
 
-  // The story: ★ words highlighted, other kanji words dotted; every word tappable
+  // The story: ★ words highlighted; in an all-words story the lesson's other words
+  // get a lighter mark; any other kanji word is dotted. Every word is tappable.
   storyTokens = parseSentence(story.s);
+  storyTokens.forEach(token => { token.star = token.target && lessonHighlights.has(token.base); });
   const body = $('#st-body');
   body.classList.toggle('allfuri', allFurigana);
   body.innerHTML = storyTokens.map((token, i) => token.r
-    ? `<ruby class="${token.target ? 'hlw' : 's'}" data-i="${i}">${token.t}<rt>${token.r}</rt></ruby>`
+    ? `<ruby class="${token.star ? 'hlw' : token.target ? 'lw' : 's'}" data-i="${i}">${token.t}<rt>${token.r}</rt></ruby>`
     : token.t).join('') + `<div class="storytip" id="st-tip" role="status" aria-live="polite"></div>`;
+  $('#st-legend').innerHTML = story.kind === 'all'
+    ? `<span class="k1">★ highlighted in the book</span> · <span class="k2">other words from 第${story.lesson}課</span>` : '';
   body.onclick = event => {
     const word = event.target.closest('ruby');
     if (!word) return;
@@ -1945,7 +1986,7 @@ function showStoryTip(word, token){
   const entry = BOOK_WORDS[token.base] || BOOK_WORDS[token.t];
   if (entry) {
     const shownWord = BOOK_WORDS[token.base] ? token.base : token.t;
-    tip.innerHTML = `<div class="tip-word"><span class="kj">${shownWord}</span><span class="kj tip-r">${entry.reading}</span>${token.target ? `<span class="tip-star">★ 第${entry.lesson}課</span>` : ''}</div>
+    tip.innerHTML = `<div class="tip-word"><span class="kj">${shownWord}</span><span class="kj tip-r">${entry.reading}</span>${token.star ? `<span class="tip-star">★ 第${storyLessonShown}課</span>` : token.target ? `<span class="tip-star">第${storyLessonShown}課</span>` : ''}</div>
       <div class="tip-mean">${entry.meaning}</div>` +
       (shownWord !== token.t ? `<div class="tip-form"><span class="kj">${token.t}</span> is a form of <span class="kj">${shownWord}</span></div>` : '');
   } else {
